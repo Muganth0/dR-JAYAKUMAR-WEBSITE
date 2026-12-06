@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --forest-green: #123D2A;
+  --deep-botanical: #0C281C;
+  --herbal-green: #315B3D;
+  --herbal-gold: #D7B978;
+  --warm-ivory: #F4F0E5;
+  --earth-brown: #76513C;
+  --soft-sage: #DCE7D7;
+  --ink-forest: #10241A;
+  --ink-muted: #465B4F;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-forest-green: #123D2A;
+  --color-deep-botanical: #0C281C;
+  --color-herbal-green: #315B3D;
+  --color-herbal-gold: #D7B978;
+  --color-warm-ivory: #F4F0E5;
+  --color-earth-brown: #76513C;
+  --color-soft-sage: #DCE7D7;
+  --color-ink-forest: #10241A;
+  --color-ink-muted: #465B4F;
+
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  background-color: var(--warm-ivory);
+  color: var(--ink-forest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--warm-ivory);
+  color: var(--ink-forest);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(215, 185, 120, 0.35);
+  color: #0C281C;
+}
+
+/* Subtle organic paper grain overlay for warm ivory sections */
+.botanical-grain {
+  background-image: radial-gradient(rgba(18, 61, 42, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Fine botanical leaf-vein lattice accent */
+.vein-pattern {
+  background-image:
+    linear-gradient(125deg, rgba(215, 185, 120, 0.07) 1px, transparent 1px),
+    linear-gradient(55deg, rgba(215, 185, 120, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Accessible focus ring matching brand palette */
+:focus-visible {
+  outline: 2px solid #D7B978;
+  outline-offset: 3px;
 }
