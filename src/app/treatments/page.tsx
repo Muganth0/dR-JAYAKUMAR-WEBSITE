@@ -29,7 +29,7 @@ export default function TreatmentsPage() {
 
       <section className="bg-warm-ivory py-16 sm:py-24">
         <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-earth-brown/25 bg-[#FBF8F1] p-5 text-sm leading-relaxed text-earth-brown">
+          <div className="border border-earth-brown/25 bg-paper p-5 text-sm leading-relaxed text-earth-brown">
             <div className="flex items-start gap-3">
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-herbal-gold" aria-hidden="true" />
               <p>
@@ -46,7 +46,7 @@ export default function TreatmentsPage() {
               <BotanicalReveal
                 key={category.slug}
                 delay={idx * 0.08}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-forest-green/15 bg-white/90 shadow-sm transition-all hover:border-herbal-gold"
+                className="group flex flex-col overflow-hidden border border-forest-green/15 bg-white/90 shadow-sm transition-all hover:border-herbal-gold"
               >
                 <div className="relative aspect-[16/9] bg-deep-botanical">
                   <Image
@@ -57,7 +57,7 @@ export default function TreatmentsPage() {
                     className="object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-deep-botanical/80 via-transparent to-transparent" />
-                  <span className="absolute top-4 left-4 rounded-full bg-deep-botanical/85 px-3.5 py-1 text-xs font-semibold tracking-widest text-herbal-gold">
+                  <span className="absolute top-4 left-4 bg-deep-botanical/85 px-3.5 py-1 text-xs font-semibold tracking-widest text-herbal-gold">
                     CATEGORY {category.code}
                   </span>
                 </div>
@@ -85,7 +85,7 @@ export default function TreatmentsPage() {
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-forest-green/10 pt-5">
                     <Link
                       href={`/treatments/${category.slug}`}
-                      className="inline-flex items-center gap-2 rounded-full bg-forest-green px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-warm-ivory transition-colors hover:bg-deep-botanical"
+                      className="inline-flex items-center gap-2 bg-forest-green px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-warm-ivory transition-colors hover:bg-deep-botanical"
                     >
                       <span>View Educational Details</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -104,7 +104,7 @@ export default function TreatmentsPage() {
             ))}
           </div>
 
-          <div className="rounded-3xl bg-deep-botanical p-8 text-warm-ivory sm:p-10">
+          <div className="bg-deep-botanical p-8 text-warm-ivory sm:p-10">
             <h2 className="font-serif text-3xl font-semibold">
               Have Questions About In-Person Consultation?
             </h2>

@@ -5,7 +5,8 @@ export interface TherapyItem {
   subtitle: string;
   description: string;
   keyAspects: string[];
-  image: string;
+  /** Null when no photograph genuinely depicts this therapy. */
+  image: string | null;
   imageAlt: string;
 }
 
@@ -40,7 +41,7 @@ export const THERAPIES: TherapyItem[] = [
     ],
     image: "/images/therapies/vethu-steam.jpg",
     imageAlt:
-      "Traditional copper-brass Vethu vessel releasing aromatic herbal steam",
+      "Copper vessel releasing steam beside fresh herb sprigs on a stone surface",
   },
   {
     id: "rehabilitation",
@@ -54,8 +55,7 @@ export const THERAPIES: TherapyItem[] = [
       "Post-injury mobility restoration support in coordination with practitioner evaluation.",
       "Respects clinical boundaries—serious acute trauma requires prompt hospital care.",
     ],
-    image: "/images/botanical/tulsi.jpg",
-    imageAlt:
-      "Fresh medicinal botanicals illuminated by soft morning sunlight",
+    image: null,
+    imageAlt: "",
   },
 ];

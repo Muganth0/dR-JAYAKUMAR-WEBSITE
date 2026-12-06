@@ -14,6 +14,8 @@ import {
 } from "@/content/treatments";
 import { createPageMetadata } from "@/lib/seo";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return TREATMENT_CATEGORIES.map((item) => ({ slug: item.slug }));
 }
@@ -26,11 +28,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const treatment = getTreatmentBySlug(slug);
   if (!treatment) {
-    return createPageMetadata({
-      title: "Treatment Not Found",
-      description: "Treatment category overview.",
-      path: "/treatments",
-    });
+    return { title: "Not found", robots: { index: false, follow: false } };
   }
   return createPageMetadata({
     title: treatment.title,
@@ -58,6 +56,7 @@ export default async function TreatmentDetailPage({
         title={treatment.title}
         subtitle={treatment.tagline}
         breadcrumb={treatment.shortTitle}
+        parent={{ label: "Treatments", href: "/treatments" }}
       />
 
       <section className="bg-warm-ivory py-16 sm:py-24">
@@ -70,7 +69,7 @@ export default async function TreatmentDetailPage({
             <span>Back to All Treatments</span>
           </Link>
 
-          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-herbal-gold/40 bg-deep-botanical shadow-lg">
+          <div className="relative aspect-[16/9] overflow-hidden border border-herbal-gold/40 bg-deep-botanical shadow-lg">
             <Image
               src={treatment.image}
               alt={treatment.imageAlt}
@@ -81,7 +80,7 @@ export default async function TreatmentDetailPage({
           </div>
 
           <div className="grid gap-8 md:grid-cols-2">
-            <div className="rounded-3xl border border-forest-green/15 bg-white/90 p-7">
+            <div className="border border-forest-green/15 bg-white/90 p-7">
               <h2 className="font-serif text-2xl font-semibold text-forest-green">
                 Supplied Care Focus Areas
               </h2>
@@ -98,7 +97,7 @@ export default async function TreatmentDetailPage({
               </ul>
             </div>
 
-            <div className="rounded-3xl border border-forest-green/15 bg-white/90 p-7">
+            <div className="border border-forest-green/15 bg-white/90 p-7">
               <h2 className="font-serif text-2xl font-semibold text-forest-green">
                 Traditional Clinic Approach
               </h2>
@@ -116,7 +115,7 @@ export default async function TreatmentDetailPage({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-earth-brown/25 bg-[#FBF8F1] p-6 text-sm leading-relaxed text-earth-brown">
+          <div className="border border-earth-brown/25 bg-paper p-6 text-sm leading-relaxed text-earth-brown">
             <div className="flex items-start gap-3">
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-herbal-gold" aria-hidden="true" />
               <p>
@@ -125,7 +124,7 @@ export default async function TreatmentDetailPage({
             </div>
           </div>
 
-          <div className="rounded-3xl bg-deep-botanical p-8 text-warm-ivory sm:p-10">
+          <div className="bg-deep-botanical p-8 text-warm-ivory sm:p-10">
             <h2 className="font-serif text-3xl font-semibold">
               Contact the Clinic Directly
             </h2>

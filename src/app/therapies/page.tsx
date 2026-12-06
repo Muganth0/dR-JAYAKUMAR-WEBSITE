@@ -7,6 +7,7 @@ import {
   ContactActionGroup,
   PageHeroBanner,
 } from "@/components/ui/MotionPrimitives";
+import { BotanicalPlate } from "@/components/ui/BotanicalPlate";
 import { THERAPIES } from "@/content/therapies";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -29,7 +30,7 @@ export default function TherapiesPage() {
 
       <section className="bg-warm-ivory py-16 sm:py-24">
         <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-earth-brown/25 bg-[#FBF8F1] p-5 text-sm leading-relaxed text-earth-brown">
+          <div className="border border-earth-brown/25 bg-paper p-5 text-sm leading-relaxed text-earth-brown">
             <div className="flex items-start gap-3">
               <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-herbal-gold" aria-hidden="true" />
               <p>
@@ -46,7 +47,7 @@ export default function TherapiesPage() {
               <BotanicalReveal
                 key={therapy.id}
                 delay={idx * 0.08}
-                className="overflow-hidden rounded-3xl border border-forest-green/15 bg-white/90 shadow-sm"
+                className="overflow-hidden border border-forest-green/15 bg-white/90 shadow-sm"
               >
                 <div id={therapy.id} className="grid items-stretch lg:grid-cols-12">
                   <div
@@ -54,13 +55,17 @@ export default function TherapiesPage() {
                       idx % 2 === 1 ? "lg:order-2" : ""
                     }`}
                   >
-                    <Image
-                      src={therapy.image}
-                      alt={therapy.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="object-cover"
-                    />
+                    {therapy.image ? (
+                      <Image
+                        src={therapy.image}
+                        alt={therapy.imageAlt}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 42vw"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <BotanicalPlate variant="Rehabilitation" tone="forest" />
+                    )}
                   </div>
 
                   <div className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-7">
@@ -94,7 +99,7 @@ export default function TherapiesPage() {
             ))}
           </div>
 
-          <div className="flex flex-col justify-between gap-6 rounded-3xl bg-deep-botanical p-8 text-warm-ivory sm:p-10 lg:flex-row lg:items-center">
+          <div className="flex flex-col justify-between gap-6 bg-deep-botanical p-8 text-warm-ivory sm:p-10 lg:flex-row lg:items-center">
             <div>
               <h2 className="font-serif text-3xl font-semibold">
                 Learn More or Speak with the Clinic
@@ -109,7 +114,7 @@ export default function TherapiesPage() {
             </div>
             <Link
               href="/treatments"
-              className="inline-flex shrink-0 items-center gap-2 self-start rounded-full border border-herbal-gold/45 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-herbal-gold hover:bg-forest-green lg:self-center"
+              className="inline-flex shrink-0 items-center gap-2 self-start border border-herbal-gold/45 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-herbal-gold hover:bg-forest-green lg:self-center"
             >
               <span>View Treatments</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

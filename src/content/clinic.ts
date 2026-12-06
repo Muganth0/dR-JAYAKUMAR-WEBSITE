@@ -22,9 +22,8 @@ export const CLINIC_INFO = {
   practitioner: {
     name: "Dr. D. Jayakumar",
     role: "Lead Practitioner — Traditional Siddha, Ayurveda & Naturopathy",
-    credentialsNote:
-      "Initial 'D.' reflected from supplied clinic logo and banner; formal academic qualifications and registration details are pending clinic confirmation prior to final publication.",
-    isVerified: false,
+    /** Formal qualifications/registration are NOT published until confirmed. */
+    credentialsVerified: false,
     logoSrc: "/images/doctor/dj-logo.jpg",
     bannerSrc: "/images/doctor/dr-d-jayakumar-banner.jpg",
   },
@@ -49,28 +48,27 @@ export const CLINIC_INFO = {
     primaryPhoneHref: "tel:+919841676567",
     additionalPhoneDisplay: "+91 87545 05060",
     additionalPhoneHref: "tel:+918754505060",
-    additionalPhoneNote:
-      "Additional reception line supplied in clinic brief — requires confirmation as active before publishing.",
+    /** Hidden on the public site until the clinic confirms the line is active. */
+    additionalPhoneVerified: false,
     whatsappHref: "https://wa.me/919841676567",
     whatsappNote:
       "Direct WhatsApp connection to the verified clinic number. Please do not share sensitive medical histories via initial chat.",
+    /** Google Maps search for the supplied address (no invented coordinates). */
     directionsHref:
       "https://www.google.com/maps/search/?api=1&query=Maadurai+Siddha+Maruthuva+Nilayam+No+158+NM+Road+Behind+Bhora+Eye+Hospital+Avadi+Chennai+600054",
     mapEmbedSrc:
       "https://maps.google.com/maps?q=No.%20158,%20N.M.%20Road,%20Avadi,%20Chennai%20600054&t=&z=16&ie=UTF8&iwloc=&output=embed",
-    mapVerificationNote:
-      "Map preview is centered using the supplied N.M. Road, Avadi address. Verify exact clinic pin placement before launch.",
+    /** False until the clinic confirms the exact Google Maps place/pin. */
+    mapPinVerified: false,
+    mapPublicNote:
+      "Map position is based on the street address. Use the landmarks above or call the clinic if you need help finding us.",
   },
   hours: {
     weekdays: "Monday – Saturday: 10:30 AM – 7:30 PM",
     sunday: "Sunday: Closed / Prior arrangement",
-    confirmationNote:
-      "Clinic hours supplied in the source brief; confirm current daily and Sunday timings before final launch.",
-  },
-  ratingsReference: {
-    summary: "4.4-star rating & 100+ reviews (referenced in clinic source document)",
-    statusNote:
-      "Pending live verification of current rating and review count before publication.",
+    /** False until the clinic confirms current timings. */
+    verified: false,
+    publicNote: "Please call before visiting to confirm today's timings.",
   },
   disclaimer:
     "The information on this website is provided for educational and informational purposes only and does not substitute professional medical advice, diagnosis or treatment. Individual results may vary. Emergency medical conditions require appropriate emergency medical care.",
@@ -97,7 +95,7 @@ export const CLINIC_INFO = {
       label: "Additional Reception Line",
       suppliedValue: "+91 87545 05060",
       status: "pending-clinic-approval",
-      note: "Confirm this line is active before public launch.",
+      note: "Hidden on the public site. Set contact.additionalPhoneVerified to true once confirmed active.",
     },
     {
       id: "consultation-hours",
@@ -109,23 +107,23 @@ export const CLINIC_INFO = {
     {
       id: "reviews-rating",
       label: "Rating & Review Count",
-      suppliedValue: "4.4-star rating and 100+ reviews",
+      suppliedValue: "Rating and review count referenced in source document",
       status: "pending-clinic-approval",
-      note: "Verify current public rating and review count before citing.",
+      note: "Not displayed anywhere, including structured data, until verified from the live public listing.",
     },
     {
       id: "testimonials-consent",
       label: "Patient Experience Permissions",
-      suppliedValue: "3 supplied experiences (Kaviyarasan, Kavitha, unnamed shoulder ligament care)",
+      suppliedValue: "3 experiences referenced in the clinic source document",
       status: "pending-clinic-approval",
-      note: "Verify authenticity, exact wording, and patient consent before publication.",
+      note: "Unpublished. Verify authenticity, exact wording and written consent, then set status to Published.",
     },
     {
       id: "botanical-review",
       label: "Nature's Pharmacy Botanical Entries",
       suppliedValue: "Traditional plant profiles",
       status: "pending-clinic-approval",
-      note: "Requires practitioner review and pharmacopoeia references before publication.",
+      note: "All entries unpublished. Practitioner must approve text, references and plant-specific photographs before status is set to Published.",
     },
     {
       id: "map-pin",

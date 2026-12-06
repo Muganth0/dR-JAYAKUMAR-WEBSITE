@@ -8,11 +8,16 @@ import {
   ContactActionGroup,
   PageHeroBanner,
 } from "@/components/ui/MotionPrimitives";
-import { BOTANICAL_PLANTS, getPlantBySlug } from "@/content/plants";
+import { BotanicalPlate } from "@/components/ui/BotanicalPlate";
+import { getPublicPlants, getPublicPlantBySlug } from "@/content/plants";
 import { createPageMetadata } from "@/lib/seo";
 
+// Only published entries are pre-rendered; any other slug (including
+// unpublished entries) returns 404 and is never generated or indexed.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return BOTANICAL_PLANTS.map((plant) => ({ slug: plant.slug }));
+  return getPublicPlants().map((plant) => ({ slug: plant.slug }));
 }
 
 export async function generateMetadata({
@@ -21,18 +26,18 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const plant = getPlantBySlug(slug);
+  const plant = getPublicPlantBySlug(slug);
   if (!plant) {
-    return createPageMetadata({
-      title: "Botanical Profile",
-      description: "Nature's Pharmacy botanical reference.",
-      path: "/natures-pharmacy",
-    });
+    return { title: "Not found", robots: { index: false, follow: false } };
   }
   return createPageMetadata({
     title: `${plant.commonName} (${plant.botanicalName})`,
     description: `${plant.commonName} — ${plant.tamilName}. Educational botanical entry in Nature's Pharmacy.`,
     path: `/natures-pharmacy/${plant.slug}`,
+    noindex: plant.publicationStatus !== "Published",
+    ...(plant.image
+      ? { image: { url: plant.image.src, width: 1200, height: 896, alt: plant.image.alt } }
+      : {}),
   });
 }
 
@@ -42,7 +47,7 @@ export default async function PlantDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const plant = getPlantBySlug(slug);
+  const plant = getPublicPlantBySlug(slug);
 
   if (!plant) {
     notFound();
@@ -55,6 +60,7 @@ export default async function PlantDetailPage({
         title={plant.commonName}
         subtitle={`${plant.botanicalName} · ${plant.tamilName}`}
         breadcrumb={plant.commonName}
+        parent={{ label: "Nature's Pharmacy", href: "/natures-pharmacy" }}
       />
 
       <section className="bg-warm-ivory py-16 sm:py-24">
@@ -67,24 +73,30 @@ export default async function PlantDetailPage({
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               <span>Back to Nature&apos;s Pharmacy</span>
             </Link>
-            <span className="rounded-full border border-earth-brown/30 bg-[#FBF8F1] px-3.5 py-1 text-xs font-semibold text-earth-brown">
-              Status: {plant.publicationStatus}
-            </span>
+            {plant.publicationStatus !== "Published" && (
+              <span className="bg-clay px-3.5 py-1 text-xs font-semibold text-warm-ivory">
+                Local preview · {plant.publicationStatus}
+              </span>
+            )}
           </div>
 
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-herbal-gold/40 bg-deep-botanical shadow-lg">
-                <Image
-                  src={plant.image}
-                  alt={plant.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover"
-                />
+              <div className="relative aspect-[4/3] overflow-hidden border border-herbal-gold/40 bg-deep-botanical shadow-lg">
+                {plant.image ? (
+                  <Image
+                    src={plant.image.src}
+                    alt={plant.image.alt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <BotanicalPlate variant={plant.category} label="Photograph pending" />
+                )}
               </div>
 
-              <dl className="mt-6 space-y-3 rounded-3xl border border-forest-green/15 bg-white/90 p-6 text-sm">
+              <dl className="mt-6 space-y-3 border border-forest-green/15 bg-white/90 p-6 text-sm">
                 <div>
                   <dt className="text-[11px] font-semibold uppercase tracking-wider text-herbal-green">
                     Botanical Name
@@ -119,7 +131,7 @@ export default async function PlantDetailPage({
             </div>
 
             <div className="space-y-6 lg:col-span-7">
-              <div className="rounded-3xl border border-forest-green/15 bg-white/90 p-7">
+              <div className="border border-forest-green/15 bg-white/90 p-7">
                 <h2 className="font-serif text-2xl font-semibold text-forest-green">
                   Traditional Context
                 </h2>
@@ -128,7 +140,7 @@ export default async function PlantDetailPage({
                 </p>
               </div>
 
-              <div className="rounded-3xl border border-forest-green/15 bg-white/90 p-7">
+              <div className="border border-forest-green/15 bg-white/90 p-7">
                 <h2 className="font-serif text-2xl font-semibold text-forest-green">
                   Preparation Traditions
                 </h2>
@@ -137,7 +149,7 @@ export default async function PlantDetailPage({
                 </p>
               </div>
 
-              <div className="rounded-3xl border border-earth-brown/25 bg-[#FBF8F1] p-7">
+              <div className="border border-earth-brown/25 bg-paper p-7">
                 <div className="flex items-start gap-3">
                   <ShieldAlert
                     className="mt-0.5 h-5 w-5 shrink-0 text-earth-brown"
@@ -154,7 +166,7 @@ export default async function PlantDetailPage({
                 </div>
               </div>
 
-              <div className="rounded-3xl border border-forest-green/15 bg-white/90 p-7">
+              <div className="border border-forest-green/15 bg-white/90 p-7">
                 <div className="flex items-start gap-3">
                   <BookOpen
                     className="mt-0.5 h-5 w-5 shrink-0 text-herbal-green"
@@ -175,7 +187,7 @@ export default async function PlantDetailPage({
             </div>
           </div>
 
-          <div className="rounded-3xl bg-deep-botanical p-8 text-warm-ivory sm:p-10">
+          <div className="bg-deep-botanical p-8 text-warm-ivory sm:p-10">
             <h2 className="font-serif text-3xl font-semibold">
               Consult the Clinic Directly
             </h2>

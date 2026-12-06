@@ -1,50 +1,79 @@
+import {
+  isContentPreviewEnabled,
+  type ExperiencePublicationStatus,
+} from "./publication";
+
 export interface PatientExperience {
   id: string;
-  personLabel: string;
+  /**
+   * Public attribution. Must be anonymised (e.g. initials or "Visitor from Avadi")
+   * unless the patient has given explicit written consent to be named.
+   */
+  publicAttribution: string;
   concernArea: string;
-  summary: string;
-  sourceNote: string;
-  verificationStatus: "Pending Authenticity & Consent Check";
+  /** Exact, patient-approved wording. Empty until supplied and verified. */
+  approvedQuote: string;
+  status: ExperiencePublicationStatus;
+  /** Internal only — never rendered publicly. */
+  internalNote: string;
 }
 
+/**
+ * The clinic source document references three patient experiences. None has
+ * confirmed authenticity, exact wording or consent, so all remain in
+ * "Pending Verification". Patient names and health details are deliberately
+ * NOT stored here; they stay in the clinic's own records until consent exists.
+ */
 export const PATIENT_EXPERIENCES: PatientExperience[] = [
   {
-    id: "exp-kaviyarasan",
-    personLabel: "Kaviyarasan",
-    concernArea: "Sinus, Headache & Cold Concerns",
-    summary:
-      "Experience recorded in the clinic source document describing supportive traditional care for recurring sinus, headache, and cold concerns.",
-    sourceNote:
-      "Sourced from clinic reference document (Kaviyarasan — sinus/headache/cold concerns). Exact quoted wording awaits final clinic verification and consent confirmation.",
-    verificationStatus: "Pending Authenticity & Consent Check",
+    id: "exp-001",
+    publicAttribution: "Clinic visitor",
+    concernArea: "ENT & respiratory care",
+    approvedQuote: "",
+    status: "Pending Verification",
+    internalNote:
+      "Source document experience #1 (sinus / headache / cold). Needs exact wording, authenticity check and written consent.",
   },
   {
-    id: "exp-kavitha",
-    personLabel: "Kavitha (for her son)",
-    concernArea: "Shoulder Dislocation Care",
-    summary:
-      "Experience recorded in the clinic source document sharing her son's experience with traditional shoulder dislocation care at the clinic.",
-    sourceNote:
-      "Sourced from clinic reference document (Kavitha — shoulder dislocation care for her son). Exact quoted wording awaits final clinic verification and consent confirmation.",
-    verificationStatus: "Pending Authenticity & Consent Check",
+    id: "exp-002",
+    publicAttribution: "Clinic visitor",
+    concernArea: "Bone & joint care",
+    approvedQuote: "",
+    status: "Pending Verification",
+    internalNote:
+      "Source document experience #2 (shoulder care, shared by a parent). Needs exact wording, authenticity check and written consent from the patient/guardian.",
   },
   {
-    id: "exp-unnamed-shoulder",
-    personLabel: "Clinic Visitor (Unnamed)",
-    concernArea: "Left Shoulder Ligament Injury",
-    summary:
-      "Experience recorded in the clinic source document detailing supportive musculoskeletal care following a left shoulder ligament injury.",
-    sourceNote:
-      "Sourced from clinic reference document (unnamed experience involving a left shoulder ligament injury). Exact quoted wording awaits authenticity and consent confirmation.",
-    verificationStatus: "Pending Authenticity & Consent Check",
+    id: "exp-003",
+    publicAttribution: "Clinic visitor",
+    concernArea: "Bone & joint care",
+    approvedQuote: "",
+    status: "Pending Verification",
+    internalNote:
+      "Source document experience #3 (shoulder ligament). Needs exact wording, authenticity check and written consent.",
   },
 ];
 
-export const EXPERIENCES_INTEGRITY_NOTICE = {
-  headline: "Editorial & Clinical Integrity Notice",
+/**
+ * Only "Published" experiences with an approved quote are ever shown.
+ * Local reviewer preview additionally shows "Approved with Consent" entries.
+ */
+export function getPublishedExperiences(): PatientExperience[] {
+  const preview = isContentPreviewEnabled();
+  return PATIENT_EXPERIENCES.filter(
+    (exp) =>
+      exp.approvedQuote.trim().length > 0 &&
+      (exp.status === "Published" ||
+        (preview && exp.status === "Approved with Consent"))
+  );
+}
+
+export const EXPERIENCES_POLICY = {
+  headline: "How patient experiences are published",
   points: [
-    "All patient experiences presented on this page are drawn strictly from the clinic's supplied reference material and are flagged for authenticity, exact wording, and explicit consent verification prior to public launch.",
-    "Individual healthcare journeys vary widely depending on age, constitution, medical history, and adherence to guidance. No single experience implies a typical or guaranteed outcome.",
-    "This website does not collect unsolicited patient medical histories online; any future published testimonials undergo manual clinic moderation and consent verification.",
+    "Experiences appear here only after the clinic has confirmed they are genuine, the patient has approved the exact wording, and written consent to publish has been given.",
+    "Names and health details are shown only with the patient's explicit permission; otherwise experiences are anonymised.",
+    "Every person's health journey is different. No experience implies a typical or guaranteed outcome.",
+    "This website does not collect reviews, health histories or personal details online.",
   ],
 };

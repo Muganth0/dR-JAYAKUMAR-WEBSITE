@@ -7,7 +7,15 @@ import { useReducedMotion } from "framer-motion";
 import { Phone, ArrowRight, RotateCcw } from "lucide-react";
 import { CLINIC_INFO } from "@/content/clinic";
 
-const INTRO_STORAGE_KEY = "msn_seed_to_tree_seen_v1";
+export const INTRO_STORAGE_KEY = "msn_seed_to_tree_seen_v1";
+
+/**
+ * Inline, pre-hydration script for the home page. It marks <html> with
+ * data-intro="pending" for first-time visitors in this session so a static
+ * veil covers the hero until the intro mounts (no flash of content). The veil
+ * removes itself via CSS after a few seconds if JavaScript never hydrates.
+ */
+export const INTRO_PREPAINT_SCRIPT = `try{if(!sessionStorage.getItem("${"msn_seed_to_tree_seen_v1"}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.setAttribute("data-intro","pending")}}catch(e){}`;
 
 interface SceneMeta {
   id: number;
@@ -70,11 +78,18 @@ export function SeedToTreeIntro({
   const prefersReduced = useReducedMotion();
   const reducedMotion = Boolean(prefersReduced);
   const [activeScene, setActiveScene] = useState<number>(1);
-  const [isExiting, setIsExiting] = useState(false);
+  const exitingRef = useRef(false);
+  const onCompleteRef = useRef(onComplete);
+  const skipButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   const finishIntro = useCallback(() => {
-    if (isExiting) return;
-    setIsExiting(true);
+    if (exitingRef.current) return;
+    exitingRef.current = true;
+    const done = () => onCompleteRef.current();
     try {
       sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
     } catch {
@@ -88,12 +103,31 @@ export function SeedToTreeIntro({
         opacity: 0,
         duration: 0.55,
         ease: "power2.inOut",
-        onComplete,
+        onComplete: done,
       });
     } else {
-      onComplete();
+      done();
     }
-  }, [isExiting, onComplete, reducedMotion]);
+  }, [reducedMotion]);
+
+  // Lock background scrolling while the intro covers the page; on replay,
+  // move keyboard focus into the intro and restore it afterwards.
+  useEffect(() => {
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = "hidden";
+    root.removeAttribute("data-intro");
+
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    if (forceOpen) skipButtonRef.current?.focus({ preventScroll: true });
+
+    return () => {
+      root.style.overflow = previousOverflow;
+      if (forceOpen && previouslyFocused?.isConnected) {
+        previouslyFocused.focus({ preventScroll: true });
+      }
+    };
+  }, [forceOpen]);
 
   // Escape key skips immediately
   useEffect(() => {
@@ -154,11 +188,16 @@ export function SeedToTreeIntro({
     };
     animationId = requestAnimationFrame(render);
 
+    // A cap on the total runtime keeps the particle loop from running forever
+    // if the visitor leaves the intro open in a background tab.
+    const stopTimer = window.setTimeout(() => cancelAnimationFrame(animationId), 60000);
+
     return () => {
+      window.clearTimeout(stopTimer);
       cancelAnimationFrame(animationId);
       window.removeEventListener("resize", resize);
     };
-  }, [forceOpen, reducedMotion]);
+  }, [reducedMotion]);
 
   // Master 7-Scene GSAP Timeline (~15s desktop, ~10.5s mobile)
   useEffect(() => {
@@ -367,12 +406,15 @@ export function SeedToTreeIntro({
         );
     }, stageRef);
 
-    return () => ctx.revert();
-  }, [forceOpen, reducedMotion]);
+    return () => {
+      tlRef.current = null;
+      ctx.revert();
+    };
+  }, [reducedMotion]);
 
   const jumpToScene7 = () => {
     if (tlRef.current) {
-      tlRef.current.progress(0.95);
+      tlRef.current.progress(1);
     }
     setActiveScene(7);
   };
@@ -412,15 +454,16 @@ export function SeedToTreeIntro({
             <button
               type="button"
               onClick={jumpToScene7}
-              className="hidden rounded-full border border-soft-sage/25 px-3.5 py-1.5 text-xs font-medium text-soft-sage/90 transition-colors hover:border-herbal-gold hover:text-herbal-gold sm:inline-flex"
+              className="hidden border border-soft-sage/25 px-3.5 py-1.5 text-xs font-medium text-soft-sage/90 transition-colors hover:border-herbal-gold hover:text-herbal-gold sm:inline-flex"
             >
               Jump to Reveal
             </button>
           )}
           <button
+            ref={skipButtonRef}
             type="button"
             onClick={finishIntro}
-            className="inline-flex items-center gap-1.5 rounded-full border border-herbal-gold/55 bg-forest-green/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-herbal-gold backdrop-blur-md transition-all hover:bg-herbal-gold hover:text-deep-botanical"
+            className="inline-flex items-center gap-1.5 border border-herbal-gold/55 bg-forest-green/80 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-herbal-gold backdrop-blur-md transition-all hover:bg-herbal-gold hover:text-deep-botanical"
           >
             <span>Skip Intro</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -445,9 +488,9 @@ export function SeedToTreeIntro({
             <p className="text-xs font-medium uppercase tracking-[0.26em] text-herbal-gold">
               {CLINIC_INFO.servingPhrase}
             </p>
-            <h1 className="font-serif text-4xl font-semibold text-warm-ivory sm:text-5xl">
+            <h2 className="font-serif text-4xl font-semibold text-warm-ivory sm:text-5xl">
               {CLINIC_INFO.name}
-            </h1>
+            </h2>
             <p className="text-base text-soft-sage/90">
               Led by {CLINIC_INFO.practitioner.name} ·{" "}
               {CLINIC_INFO.specializations.slice(0, 3).join(" · ")}
@@ -456,14 +499,14 @@ export function SeedToTreeIntro({
               <button
                 type="button"
                 onClick={finishIntro}
-                className="inline-flex items-center gap-2 rounded-full bg-herbal-gold px-7 py-3 text-sm font-semibold text-deep-botanical hover:bg-[#e5ca8c]"
+                className="inline-flex items-center gap-2 bg-herbal-gold px-7 py-3 text-sm font-semibold text-deep-botanical hover:bg-champagne"
               >
                 <span>Explore the Clinic</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
               <a
                 href={CLINIC_INFO.contact.primaryPhoneHref}
-                className="inline-flex items-center gap-2 rounded-full border border-herbal-gold/45 px-6 py-3 text-sm font-medium text-warm-ivory hover:border-herbal-gold"
+                className="inline-flex items-center gap-2 border border-herbal-gold/45 px-6 py-3 text-sm font-medium text-warm-ivory hover:border-herbal-gold"
               >
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>Call Clinic</span>
@@ -767,6 +810,7 @@ export function SeedToTreeIntro({
               <div className="mt-2 max-w-2xl px-2">
                 <p
                   key={activeScene}
+                  aria-live="polite"
                   className="font-serif text-xl font-medium tracking-[0.06em] text-warm-ivory sm:text-2xl lg:text-3xl"
                 >
                   “{currentSceneMeta.caption}”
@@ -799,14 +843,14 @@ export function SeedToTreeIntro({
                 <button
                   type="button"
                   onClick={finishIntro}
-                  className="inline-flex items-center gap-2 rounded-full bg-herbal-gold px-7 py-3 text-sm font-semibold text-deep-botanical shadow-lg transition-all hover:bg-[#e5ca8c]"
+                  className="inline-flex items-center gap-2 bg-herbal-gold px-7 py-3 text-sm font-semibold text-deep-botanical shadow-lg transition-all hover:bg-champagne"
                 >
                   <span>Explore the Clinic</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <a
                   href={CLINIC_INFO.contact.primaryPhoneHref}
-                  className="inline-flex items-center gap-2 rounded-full border border-herbal-gold/45 bg-forest-green/60 px-6 py-3 text-sm font-medium text-warm-ivory transition-colors hover:border-herbal-gold"
+                  className="inline-flex items-center gap-2 border border-herbal-gold/45 bg-forest-green/60 px-6 py-3 text-sm font-medium text-warm-ivory transition-colors hover:border-herbal-gold"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>Call Clinic</span>
@@ -819,7 +863,7 @@ export function SeedToTreeIntro({
 
       {/* Bottom 7-Scene Progress Track */}
       <div className="relative z-20 mx-auto flex w-full max-w-2xl flex-col items-center gap-2 px-4">
-        <div className="flex w-full items-center gap-1.5" role="progressbar" aria-valuenow={displayedScene} aria-valuemin={1} aria-valuemax={7}>
+        <div className="flex w-full items-center gap-1.5" role="progressbar" aria-label="Introduction progress" aria-valuetext={`Scene ${displayedScene} of 7`} aria-valuenow={displayedScene} aria-valuemin={1} aria-valuemax={7}>
           {SCENES.map((scene) => {
             const passed = scene.id <= displayedScene;
             return (
@@ -849,16 +893,18 @@ export function IntroController({
   const [replayCount, setReplayCount] = useState(0);
 
   useEffect(() => {
-    const frameId = requestAnimationFrame(() => {
-      try {
-        const seen = sessionStorage.getItem(INTRO_STORAGE_KEY);
-        if (!seen) {
-          setShowIntro(true);
-        }
-      } catch {
-        // Fallback: show homepage directly without error
-      }
-    });
+    let seen = true;
+    try {
+      seen = Boolean(sessionStorage.getItem(INTRO_STORAGE_KEY));
+    } catch {
+      // Storage unavailable (private mode etc.): skip straight to the page.
+    }
+    if (seen) {
+      document.documentElement.removeAttribute("data-intro");
+      return;
+    }
+    // Deferred to a frame so the server-rendered page hydrates first.
+    const frameId = requestAnimationFrame(() => setShowIntro(true));
     return () => cancelAnimationFrame(frameId);
   }, []);
 
@@ -886,7 +932,7 @@ export function ReplayIntroButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex items-center gap-2 rounded-full border border-herbal-gold/40 bg-deep-botanical/65 px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] text-herbal-gold backdrop-blur-md transition-all hover:border-herbal-gold hover:bg-forest-green"
+      className="inline-flex items-center gap-2 border border-herbal-gold/40 bg-deep-botanical/55 px-4 py-3.5 text-xs font-medium uppercase tracking-[0.16em] text-herbal-gold backdrop-blur-md transition-all hover:border-herbal-gold hover:bg-forest-green"
     >
       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
       <span>Watch Seed-to-Tree Story</span>

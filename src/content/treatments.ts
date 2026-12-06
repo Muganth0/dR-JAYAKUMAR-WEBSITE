@@ -34,7 +34,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
     ],
     image: "/images/therapies/thokkanam-oil.jpg",
     imageAlt:
-      "Warm herbal medicated oil in an artisanal brass bowl with neem leaves for musculoskeletal care",
+      "Warm herbal oil in a hammered brass bowl beside a sprig of neem leaves",
     relatedTherapyHref: "/therapies#thokkanam",
     guidanceNote:
       "Acute fractures, severe trauma, or emergency orthopedic conditions require immediate hospital and emergency medical evaluation.",
@@ -59,7 +59,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
     ],
     image: "/images/therapies/vethu-steam.jpg",
     imageAlt:
-      "Traditional herbal steam vessel with fresh aromatic tulsi and eucalyptus leaves",
+      "Copper vessel releasing steam beside fresh herb sprigs, illustrating herbal steam traditions",
     relatedTherapyHref: "/therapies#vethu",
     guidanceNote:
       "Severe breathing difficulty, high fever, or acute respiratory distress requires immediate emergency hospital care.",
@@ -84,7 +84,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
     ],
     image: "/images/clinic/sanctuary.jpg",
     imageAlt:
-      "Serene Siddha apothecary sanctuary prepared for external therapies and rehabilitation support",
+      "Traditional apothecary room with earthen jars, amber bottles and dried roots on a linen-covered table",
     relatedTherapyHref: "/therapies",
     guidanceNote:
       "Suitability for external therapies is determined individually by the practitioner after reviewing the visitor's condition.",
@@ -108,7 +108,7 @@ export const TREATMENT_CATEGORIES: TreatmentCategory[] = [
     ],
     image: "/images/treatments/internal-formulations.jpg",
     imageAlt:
-      "Traditional Siddha internal formulations, turmeric rhizomes, dried roots, and amber oil bottles",
+      "Fresh turmeric rhizomes, dried roots, amber bottles and a stone mortar on a limestone slab",
     relatedTherapyHref: "/natures-pharmacy",
     guidanceNote:
       "Traditional formulations are not substitutes for emergency care, surgery, or necessary hospital treatment.",

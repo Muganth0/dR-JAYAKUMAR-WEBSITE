@@ -45,7 +45,7 @@ export function Navbar() {
           <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-herbal-gold/65 bg-black shadow-[0_4px_14px_rgba(215,185,120,0.22)] transition-transform duration-300 group-hover:scale-105">
             <Image
               src={CLINIC_INFO.practitioner.logoSrc}
-              alt="Dr. D. Jayakumar DJ Emblem Logo"
+              alt=""
               fill
               sizes="44px"
               className="object-cover"
@@ -62,7 +62,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop navigation */}
-        <nav aria-label="Primary Navigation" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Primary" className="hidden items-center xl:flex">
           {CLINIC_INFO.navigation.map((item) => {
             const isActive =
               item.href === "/"
@@ -73,7 +73,7 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative rounded-full px-3.5 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200 ${
+                className={`relative whitespace-nowrap px-2.5 py-2 text-[13px] font-medium tracking-wide transition-colors duration-200 2xl:px-3.5 ${
                   isActive
                     ? "text-herbal-gold"
                     : "text-warm-ivory/85 hover:text-herbal-gold"
@@ -83,7 +83,7 @@ export function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
-                    className="absolute inset-0 -z-10 rounded-full border border-herbal-gold/30 bg-forest-green/70"
+                    className="absolute inset-x-2.5 bottom-0.5 -z-10 h-px bg-herbal-gold 2xl:inset-x-3.5"
                     transition={{ type: "spring", stiffness: 360, damping: 30 }}
                   />
                 )}
@@ -95,7 +95,7 @@ export function Navbar() {
         <div className="flex items-center gap-2.5">
           <a
             href={CLINIC_INFO.contact.primaryPhoneHref}
-            className="hidden items-center gap-2 rounded-full border border-herbal-gold/50 bg-herbal-gold px-4 py-2 text-xs font-semibold uppercase tracking-wider text-deep-botanical transition-all duration-300 hover:bg-[#e5ca8c] sm:inline-flex"
+            className="hidden items-center gap-2 bg-herbal-gold px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-deep-botanical transition-colors duration-300 hover:bg-champagne whitespace-nowrap sm:inline-flex"
           >
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Call Clinic</span>
@@ -107,9 +107,9 @@ export function Navbar() {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-herbal-gold/35 bg-forest-green/70 text-warm-ivory transition-colors hover:border-herbal-gold hover:text-herbal-gold xl:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border border-herbal-gold/35 bg-forest-green/70 text-warm-ivory transition-colors hover:border-herbal-gold hover:text-herbal-gold xl:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -126,7 +126,7 @@ export function Navbar() {
             className="overflow-hidden border-t border-herbal-gold/15 bg-deep-botanical/98 xl:hidden"
           >
             <div className="mx-auto max-w-7xl space-y-5 px-4 py-6 sm:px-6">
-              <nav aria-label="Mobile Navigation" className="grid gap-1.5 sm:grid-cols-2">
+              <nav aria-label="Primary (mobile)" className="grid gap-1.5 sm:grid-cols-2">
                 {CLINIC_INFO.navigation.map((item) => {
                   const isActive =
                     item.href === "/"
@@ -138,7 +138,7 @@ export function Navbar() {
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
                       aria-current={isActive ? "page" : undefined}
-                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+                      className={`flex items-center justify-between px-4 py-3 text-sm font-medium transition-colors ${
                         isActive
                           ? "border border-herbal-gold/35 bg-forest-green text-herbal-gold"
                           : "text-warm-ivory/90 hover:bg-forest-green/50 hover:text-herbal-gold"
@@ -160,7 +160,7 @@ export function Navbar() {
                 <div className="grid gap-2.5 sm:grid-cols-3">
                   <a
                     href={CLINIC_INFO.contact.primaryPhoneHref}
-                    className="flex items-center justify-center gap-2 rounded-full bg-herbal-gold px-4 py-3 text-sm font-semibold text-deep-botanical"
+                    className="flex items-center justify-center gap-2 bg-herbal-gold px-4 py-3 text-sm font-semibold text-deep-botanical"
                   >
                     <Phone className="h-4 w-4" aria-hidden="true" />
                     <span>Call Clinic</span>
@@ -169,7 +169,7 @@ export function Navbar() {
                     href={CLINIC_INFO.contact.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-full border border-herbal-gold/40 bg-forest-green/60 px-4 py-3 text-sm font-medium text-warm-ivory"
+                    className="flex items-center justify-center gap-2 border border-herbal-gold/40 bg-forest-green/60 px-4 py-3 text-sm font-medium text-warm-ivory"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>WhatsApp Us</span>
@@ -178,7 +178,7 @@ export function Navbar() {
                     href={CLINIC_INFO.contact.directionsHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-full border border-soft-sage/30 px-4 py-3 text-sm font-medium text-soft-sage"
+                    className="flex items-center justify-center gap-2 border border-soft-sage/30 px-4 py-3 text-sm font-medium text-soft-sage"
                   >
                     <MapPin className="h-4 w-4" aria-hidden="true" />
                     <span>Get Directions</span>

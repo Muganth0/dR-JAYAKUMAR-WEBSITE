@@ -20,7 +20,6 @@ export const FAQS: FaqItem[] = [
     question: "What are the clinic consultation hours?",
     answer:
       "Supplied clinic hours are Monday to Saturday from 10:30 AM to 7:30 PM. Sunday status is listed as closed or by prior arrangement. Visitors are encouraged to call +91 98416 76567 before visiting to confirm daily availability.",
-    verificationNote: "Daily and Sunday hours require final clinic confirmation before launch.",
   },
   {
     id: "faq-contact-how",
@@ -48,8 +47,7 @@ export const FAQS: FaqItem[] = [
     category: "Care & Pharmacy",
     question: "Which traditional healthcare systems are practiced at the clinic?",
     answer:
-      "Led by Dr. Jayakumar since 1995, the clinic integrates traditional Siddha and Ayurvedic principles with personalized naturopathic lifestyle guidance, alongside ENT and traditional musculoskeletal care.",
-    verificationNote: "Practitioner initials and formal credentials are awaiting clinic confirmation.",
+      "Led by Dr. D. Jayakumar, the clinic integrates traditional Siddha and Ayurvedic principles with personalized naturopathic lifestyle guidance, alongside ENT and traditional musculoskeletal care.",
   },
   {
     id: "faq-emergency",

@@ -6,6 +6,16 @@ export type BotanicalCategory =
   | "Bark"
   | "Fruits";
 
+import {
+  isContentPreviewEnabled,
+  type BotanicalPublicationStatus,
+} from "./publication";
+
+export interface BotanicalImage {
+  src: string;
+  alt: string;
+}
+
 export interface BotanicalEntry {
   slug: string;
   commonName: string;
@@ -13,14 +23,18 @@ export interface BotanicalEntry {
   tamilName: string;
   plantFamily: string;
   category: BotanicalCategory;
-  image: string;
-  imageAlt: string;
+  /**
+   * Dedicated photograph of THIS plant only. Leave null when no verified
+   * plant-specific photograph exists: the UI then shows an illustrated
+   * botanical plate instead of borrowing an unrelated clinic/therapy image.
+   */
+  image: BotanicalImage | null;
   partsTraditionallyUsed: string[];
   traditionalContext: string;
   preparationTraditions: string;
   safetyInformation: string;
   sources: string[];
-  publicationStatus: "Pending Practitioner Review";
+  publicationStatus: BotanicalPublicationStatus;
 }
 
 export const BOTANICAL_CATEGORIES: BotanicalCategory[] = [
@@ -40,8 +54,10 @@ export const BOTANICAL_PLANTS: BotanicalEntry[] = [
     tamilName: "துளசி (Thulasi)",
     plantFamily: "Lamiaceae",
     category: "Leaves",
-    image: "/images/botanical/tulsi.jpg",
-    imageAlt: "Fresh sunlit Tulsi (Ocimum tenuiflorum) leaves showing delicate leaf veins",
+    image: {
+      src: "/images/botanical/tulsi.jpg",
+      alt: "Backlit Tulsi (Ocimum tenuiflorum) leaves and flower buds against a dark green background",
+    },
     partsTraditionallyUsed: ["Leaves", "Tender Stems"],
     traditionalContext:
       "Revered across classical South Indian Siddha and Ayurvedic heritage as an aromatic household botanical.",
@@ -61,8 +77,7 @@ export const BOTANICAL_PLANTS: BotanicalEntry[] = [
     tamilName: "வேம்பு (Vembu / Veppilai)",
     plantFamily: "Meliaceae",
     category: "Leaves",
-    image: "/images/clinic/hero-canopy.jpg",
-    imageAlt: "Sunlit Neem (Azadirachta indica) canopy foliage",
+    image: null,
     partsTraditionallyUsed: ["Leaves", "Bark", "Seeds"],
     traditionalContext:
       "A cornerstone evergreen tree in Tamil traditional culture, historically studied across Siddha and Ayurvedic botanical literature.",
@@ -82,8 +97,7 @@ export const BOTANICAL_PLANTS: BotanicalEntry[] = [
     tamilName: "அமுக்கிரா (Amukkira)",
     plantFamily: "Solanaceae",
     category: "Roots",
-    image: "/images/treatments/internal-formulations.jpg",
-    imageAlt: "Traditional Siddha root botanicals including dried Ashwagandha roots",
+    image: null,
     partsTraditionallyUsed: ["Roots"],
     traditionalContext:
       "Widely referenced in classical Siddha (Amukkira) and Ayurvedic root traditions as a valued botanical specimen.",
@@ -103,8 +117,7 @@ export const BOTANICAL_PLANTS: BotanicalEntry[] = [
     tamilName: "மஞ்சள் (Manjal)",
     plantFamily: "Zingiberaceae",
     category: "Roots",
-    image: "/images/treatments/internal-formulations.jpg",
-    imageAlt: "Fresh sliced golden turmeric rhizomes on natural limestone",
+    image: null,
     partsTraditionallyUsed: ["Rhizome (Root)"],
     traditionalContext:
       "An indispensable golden rhizome in South Indian culinary and classical botanical traditions.",
@@ -124,8 +137,7 @@ export const BOTANICAL_PLANTS: BotanicalEntry[] = [
     tamilName: "செம்பருத்தி (Sembaruthi)",
     plantFamily: "Malvaceae",
     category: "Flowers",
-    image: "/images/botanical/tulsi.jpg",
-    imageAlt: "Botanical garden study in warm natural light",
+    image: null,
     partsTraditionallyUsed: ["Flowers", "Leaves"],
     traditionalContext:
       "Recognized in traditional Tamil botanical heritage for its vibrant blossoms used in classical oil and infusion traditions.",
@@ -145,8 +157,7 @@ export const BOTANICAL_PLANTS: BotanicalEntry[] = [
     tamilName: "வெந்தயம் (Vendhayam)",
     plantFamily: "Fabaceae",
     category: "Seeds",
-    image: "/images/clinic/sanctuary.jpg",
-    imageAlt: "Traditional Siddha seeds and earthen apothecary vessels",
+    image: null,
     partsTraditionallyUsed: ["Seeds", "Leaves"],
     traditionalContext:
       "A familiar aromatic seed in South Indian kitchens and classical traditional dietary literature.",
@@ -166,8 +177,7 @@ export const BOTANICAL_PLANTS: BotanicalEntry[] = [
     tamilName: "மருதம் (Marutham)",
     plantFamily: "Combretaceae",
     category: "Bark",
-    image: "/images/clinic/hero-canopy.jpg",
-    imageAlt: "Mature medicinal tree bark and sunlit canopy",
+    image: null,
     partsTraditionallyUsed: ["Stem Bark"],
     traditionalContext:
       "A riverine tree whose bark has been documented across classical Indian botanical texts for generations.",
@@ -187,8 +197,7 @@ export const BOTANICAL_PLANTS: BotanicalEntry[] = [
     tamilName: "நெல்லிக்காய் (Nellikai)",
     plantFamily: "Phyllanthaceae",
     category: "Fruits",
-    image: "/images/therapies/vethu-steam.jpg",
-    imageAlt: "Botanical fruits and traditional herbal preparation",
+    image: null,
     partsTraditionallyUsed: ["Fruit"],
     traditionalContext:
       "Celebrated in Tamil Sangam and classical Siddha heritage as one of the foundational traditional fruits.",
@@ -203,6 +212,27 @@ export const BOTANICAL_PLANTS: BotanicalEntry[] = [
   },
 ];
 
-export function getPlantBySlug(slug: string): BotanicalEntry | undefined {
-  return BOTANICAL_PLANTS.find((plant) => plant.slug === slug);
+/** Short, non-therapeutic descriptions of each plant-part category. */
+export const BOTANICAL_CATEGORY_NOTES: Record<BotanicalCategory, string> = {
+  Leaves: "Fresh and dried foliage — the most familiar part of many plants in South Indian households and traditional texts.",
+  Roots: "Roots and rhizomes gathered, cleaned and dried — among the most frequently catalogued parts in classical botanical literature.",
+  Flowers: "Blossoms valued for colour, fragrance and seasonal character in Tamil botanical heritage.",
+  Seeds: "Seeds that carry a plant's next generation, many familiar from everyday South Indian kitchens.",
+  Bark: "The protective outer layer of mature trees, documented for generations in Indian botanical texts.",
+  Fruits: "Fruits celebrated in Tamil literature and classical traditions as part of a plant's seasonal cycle.",
+};
+
+/**
+ * Entries visible to the public. Only "Published" entries qualify; pending
+ * entries appear only in local reviewer preview (never in production).
+ */
+export function getPublicPlants(): BotanicalEntry[] {
+  const preview = isContentPreviewEnabled();
+  return BOTANICAL_PLANTS.filter(
+    (plant) => plant.publicationStatus === "Published" || preview
+  );
+}
+
+export function getPublicPlantBySlug(slug: string): BotanicalEntry | undefined {
+  return getPublicPlants().find((plant) => plant.slug === slug);
 }

@@ -4,7 +4,6 @@ import {
   BotanicalReveal,
   ContactActionGroup,
   PageHeroBanner,
-  VerificationFlag,
 } from "@/components/ui/MotionPrimitives";
 import { ClinicMapFrame } from "@/components/contact/ClinicMapFrame";
 import { CLINIC_INFO } from "@/content/clinic";
@@ -32,7 +31,7 @@ export default function ContactPage() {
           <div className="grid gap-8 lg:grid-cols-12">
             {/* Left Info Cards */}
             <div className="space-y-6 lg:col-span-5">
-              <BotanicalReveal className="rounded-3xl border border-forest-green/15 bg-white/90 p-7 shadow-sm">
+              <BotanicalReveal className="border border-forest-green/15 bg-white/90 p-7 shadow-sm">
                 <h2 className="font-serif text-3xl font-semibold text-forest-green">
                   Direct Clinic Actions
                 </h2>
@@ -53,7 +52,7 @@ export default function ContactPage() {
 
               <BotanicalReveal
                 delay={0.08}
-                className="space-y-5 rounded-3xl border border-forest-green/15 bg-white/90 p-7 shadow-sm"
+                className="space-y-5 border border-forest-green/15 bg-white/90 p-7 shadow-sm"
               >
                 <div className="flex items-start gap-3.5">
                   <MapPin
@@ -94,7 +93,7 @@ export default function ContactPage() {
                   />
                   <div className="space-y-2">
                     <h3 className="text-xs font-semibold uppercase tracking-[0.18em] text-herbal-green">
-                      Phone Numbers
+                      Phone
                     </h3>
                     <p className="text-sm">
                       <span className="font-medium text-ink-forest">
@@ -107,19 +106,17 @@ export default function ContactPage() {
                         {CLINIC_INFO.contact.primaryPhoneDisplay}
                       </a>
                     </p>
-                    <p className="text-sm text-ink-muted">
-                      <span>Additional: </span>
-                      <a
-                        href={CLINIC_INFO.contact.additionalPhoneHref}
-                        className="font-medium text-ink-forest hover:text-forest-green"
-                      >
-                        {CLINIC_INFO.contact.additionalPhoneDisplay}
-                      </a>
-                    </p>
-                    <VerificationFlag
-                      label="Confirm Reception Line"
-                      detail={CLINIC_INFO.contact.additionalPhoneNote}
-                    />
+                    {CLINIC_INFO.contact.additionalPhoneVerified && (
+                      <p className="text-sm text-ink-muted">
+                        <span>Additional: </span>
+                        <a
+                          href={CLINIC_INFO.contact.additionalPhoneHref}
+                          className="font-medium text-ink-forest hover:text-forest-green"
+                        >
+                          {CLINIC_INFO.contact.additionalPhoneDisplay}
+                        </a>
+                      </p>
+                    )}
                   </div>
                 </div>
 
@@ -138,10 +135,11 @@ export default function ContactPage() {
                     <p className="text-sm text-ink-muted">
                       {CLINIC_INFO.hours.sunday}
                     </p>
-                    <VerificationFlag
-                      label="Confirm Timings"
-                      detail={CLINIC_INFO.hours.confirmationNote}
-                    />
+                    {!CLINIC_INFO.hours.verified && (
+                      <p className="text-xs text-earth-brown">
+                        {CLINIC_INFO.hours.publicNote}
+                      </p>
+                    )}
                   </div>
                 </div>
               </BotanicalReveal>
@@ -151,7 +149,7 @@ export default function ContactPage() {
             <div className="space-y-6 lg:col-span-7">
               <ClinicMapFrame />
 
-              <div className="rounded-3xl border border-forest-green/15 bg-soft-sage/45 p-7">
+              <div className="border border-forest-green/15 bg-soft-sage/45 p-7">
                 <div className="flex items-start gap-3">
                   <MessageCircle
                     className="mt-1 h-5 w-5 shrink-0 text-forest-green"
@@ -162,10 +160,10 @@ export default function ContactPage() {
                       Privacy & Informational Communication
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                      This website collects zero patient health records,
-                      appointment requests, or personal medical histories. Using
-                      Call Clinic or WhatsApp Us connects you directly through
-                      your own device&apos;s phone or messaging app.
+                      This website does not collect health records, appointment
+                      requests or personal details. Call Clinic and WhatsApp Us
+                      open your own phone or messaging app; please avoid sharing
+                      detailed medical history in a first message.
                     </p>
                   </div>
                 </div>

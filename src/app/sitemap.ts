@@ -2,9 +2,21 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
 import { TREATMENT_CATEGORIES } from "@/content/treatments";
 import { BOTANICAL_PLANTS } from "@/content/plants";
+import { PATIENT_EXPERIENCES } from "@/content/testimonials";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = "2026-12-06";
+  if (!SITE_URL) return [];
+
+  const lastModified = new Date();
+
+  // Use the raw data filtered on "Published" only (never preview mode), so
+  // the sitemap can never list unpublished content.
+  const publishedPlants = BOTANICAL_PLANTS.filter(
+    (plant) => plant.publicationStatus === "Published"
+  );
+  const hasPublishedExperiences = PATIENT_EXPERIENCES.some(
+    (exp) => exp.status === "Published" && exp.approvedQuote.trim()
+  );
 
   const staticRoutes = [
     "",
@@ -12,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/treatments",
     "/natures-pharmacy",
     "/therapies",
-    "/patient-experiences",
+    ...(hasPublishedExperiences ? ["/patient-experiences"] : []),
     "/faq",
     "/contact",
   ].map((route) => ({
@@ -29,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  const plantRoutes = BOTANICAL_PLANTS.map((plant) => ({
+  const plantRoutes = publishedPlants.map((plant) => ({
     url: `${SITE_URL}/natures-pharmacy/${plant.slug}`,
     lastModified,
     changeFrequency: "monthly" as const,

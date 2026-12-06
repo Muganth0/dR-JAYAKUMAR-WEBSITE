@@ -19,11 +19,11 @@ This website is **strictly informational**. Per clinic specification:
 ## Pages & Routes Implemented
 
 - `/` — Home (7-scene Seed-to-Tree GSAP opening + Hero, Philosophy, Trust Highlights, Treatments preview, Nature's Pharmacy preview, Therapies preview, Patient Experiences preview, FAQs preview, Contact CTA)
-- `/about` — Clinic heritage since 1995, philosophy, Dr. Jayakumar profile, medical systems, and pre-launch Verification Checklist
+- `/about` — Clinic heritage since 1995, philosophy, Dr. Jayakumar profile, and medical systems
 - `/treatments` & `/treatments/[slug]` — Four supplied care categories (Bone, Joint & Musculoskeletal Care; ENT & Respiratory Wellness; External Therapies & Physiotherapy Support; Siddha & Naturopathy Internal Medicine)
-- `/natures-pharmacy` & `/natures-pharmacy/[slug]` — Searchable, category-filterable educational botanical directory (Leaves, Roots, Flowers, Seeds, Bark, Fruits)
+- `/natures-pharmacy` & `/natures-pharmacy/[slug]` — Educational botanical directory; only Published entries are listed or generated (all 8 are currently under practitioner review)
 - `/therapies` — Thokkanam, Vethu, and integrated pain-management & rehabilitation support
-- `/patient-experiences` — Clinic-supplied care reflections with integrity and consent notices
+- `/patient-experiences` — Consent-first publishing policy; shows only Published, consented experiences (none yet, so the page is `noindex`)
 - `/faq` — Accessible visitor FAQs accordion
 - `/contact` — Full Avadi address, landmarks, verified primary phone, WhatsApp, consultation hours, and Google Maps view
 - `/sitemap.xml` & `/robots.txt` — SEO metadata routes
@@ -35,7 +35,7 @@ This website is **strictly informational**. Per clinic specification:
 - **Framework:** Next.js 16 (App Router) + React 19 + TypeScript
 - **Styling:** Tailwind CSS v4 (`src/app/globals.css`)
 - **Typography:** `Cormorant Garamond` (headings) + `Inter` (body) via `next/font/google`
-- **Animations:** GSAP (`SeedToTreeIntro.tsx`) + Framer Motion (`MotionPrimitives.tsx`, `PharmacyExplorer.tsx`, `FaqAccordion.tsx`)
+- **Animations:** GSAP + ScrollTrigger (`SeedToTreeIntro.tsx`, cinematic hero, `components/motion/` scroll text and pinned horizontal rail) and Framer Motion (reveals, count-up, accordion). All motion respects `prefers-reduced-motion`.
 - **Icons:** `lucide-react`
 
 ```text
@@ -75,6 +75,6 @@ public/images/             # Bespoke botanical & clinic sanctuary imagery
 
 ## Deployment Notes
 
-- Set optional `NEXT_PUBLIC_SITE_URL` in your hosting environment (e.g. Vercel or Node host) to your canonical production domain for Open Graph, canonical links, `sitemap.xml`, and `robots.txt`.
+- Set `NEXT_PUBLIC_SITE_URL` (e.g. `https://your-domain.in`) in the production environment. Without it the site is deliberately `noindex`, `robots.txt` disallows crawling and the sitemap is empty; no placeholder domain is ever emitted.
 - No database or secret environment variables are required.
-- Before going live, review all items listed under `/about` (**Clinic Verification Checklist**) with clinic leadership.
+- Before going live, work through [`CLINIC_VERIFICATION.md`](CLINIC_VERIFICATION.md) with clinic leadership. It also explains how to publish botanical entries and patient experiences (both use explicit publication statuses; only `Published` content is public).

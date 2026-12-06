@@ -21,15 +21,15 @@ export default function FaqPage() {
       <PageHeroBanner
         eyebrow="Visitor Information"
         title="Frequently Asked Questions"
-        subtitle="Clinic-approved answers on visiting Maadurai Siddha Maruthuva Nilayam, consultation hours, and traditional care context."
+        subtitle="Answers about visiting Maadurai Siddha Maruthuva Nilayam, timings, and what to expect, based on information supplied by the clinic."
         breadcrumb="FAQs"
       />
 
       <section className="botanical-grain bg-warm-ivory py-16 sm:py-24">
         <div className="mx-auto max-w-4xl space-y-12 px-4 sm:px-6 lg:px-8">
-          <FaqAccordion items={FAQS} />
+          <FaqAccordion items={FAQS} headingLevel={2} />
 
-          <div className="rounded-3xl bg-deep-botanical p-8 text-warm-ivory sm:p-10">
+          <div className="bg-deep-botanical p-8 text-warm-ivory sm:p-10">
             <h2 className="font-serif text-3xl font-semibold">
               Need More Details Before Visiting?
             </h2>
