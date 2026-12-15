@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowDown, MapPin, Phone } from "lucide-react";
 import {
@@ -33,6 +32,7 @@ const HEADLINE: Array<{ word: string; accent?: boolean }> = [
 function CinematicHero({ onReplay }: { onReplay: () => void }) {
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -42,6 +42,8 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
     const mm = gsap.matchMedia();
 
     mm.add(MOTION_QUERIES.motion, () => {
+      videoRef.current?.play().catch(() => {});
+
       // Word colour reveal (load). Words start dim but readable.
       gsap.fromTo(
         section.querySelectorAll("[data-hero-word]"),
@@ -71,6 +73,10 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
       });
     });
 
+    mm.add(MOTION_QUERIES.reduce, () => {
+      videoRef.current?.pause();
+    });
+
     return () => mm.revert();
   }, []);
 
@@ -82,15 +88,20 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
     >
       {/* Painted landscape layer */}
       <div ref={mediaRef} className="absolute inset-0 -z-10 origin-[50%_70%] will-change-transform">
-        <Image
-          src="/images/clinic/hero-canopy.jpg"
-          alt=""
-          fill
-          preload
-          sizes="100vw"
-          quality={85}
-          className="object-cover object-[60%_center] [filter:saturate(0.9)_contrast(1.04)]"
-        />
+        {/* Muted, looping hero video. Plays only with motion allowed; otherwise shows the poster frame. */}
+        <video
+          ref={videoRef}
+          className="absolute inset-0 h-full w-full object-cover object-[60%_center] [filter:saturate(0.9)_contrast(1.04)]"
+          poster="/videos/hero-poster.jpg"
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src="/videos/hero-1080.webm" type="video/webm" />
+          <source src="/videos/hero-1080.mp4" type="video/mp4" />
+        </video>
       </div>
       <div
         className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(8,28,20,0.82)_0%,rgba(8,28,20,0.45)_38%,rgba(8,28,20,0.55)_68%,rgba(12,40,28,0.96)_100%)]"
