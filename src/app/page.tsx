@@ -10,6 +10,7 @@ import {
   SectionHeading,
 } from "@/components/ui/MotionPrimitives";
 import { BotanicalPlate } from "@/components/ui/BotanicalPlate";
+import { Botanical3D } from "@/components/3d/Botanical3D";
 import { ScrollColorText } from "@/components/motion/ScrollColorText";
 import { ImpactBand, type ImpactFigure } from "@/components/motion/ImpactBand";
 import { ImageReveal } from "@/components/motion/ImageReveal";
@@ -135,6 +136,7 @@ export default function HomePage() {
       <section aria-labelledby="impact-heading" className="relative bg-deep-botanical py-20 text-warm-ivory sm:py-24">
         <div className="pointer-events-none absolute inset-0 vein-pattern opacity-40" aria-hidden="true" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Botanical3D variant="sprout" className="mx-auto mb-6 h-40 w-40 sm:h-48 sm:w-48" />
           <h2 id="impact-heading" className="eyebrow mb-10 flex items-center gap-3 text-herbal-gold">
             <span className="inline-block h-px w-8 bg-herbal-gold" aria-hidden="true" />
             Rooted in Avadi
@@ -245,6 +247,7 @@ export default function HomePage() {
       {/* 5 · Nature's Pharmacy — swipeable botanical rail */}
       <section aria-labelledby="pharmacy-heading" className="relative bg-deep-botanical py-24 text-warm-ivory sm:py-28">
         <div className="pointer-events-none absolute inset-0 vein-pattern opacity-30" aria-hidden="true" />
+        <Botanical3D variant="leaves" className="relative mx-auto mb-4 h-44 w-44 sm:h-52 sm:w-52" />
         <HorizontalRail
           label="Nature's Pharmacy gallery"
           theme="dark"
@@ -346,6 +349,7 @@ export default function HomePage() {
         </div>
         <div className="mx-auto grid max-w-7xl gap-12 px-4 py-24 sm:px-6 sm:py-32 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
+            <Botanical3D variant="globe" className="mb-8 h-40 w-40 sm:h-48 sm:w-48" />
             <p className="eyebrow text-herbal-gold">Visit the clinic</p>
             <h2 id="visit-heading" className="mt-4 font-serif text-headline font-medium">
               N.M. Road, Avadi — <span className="italic text-champagne">since 1995.</span>
