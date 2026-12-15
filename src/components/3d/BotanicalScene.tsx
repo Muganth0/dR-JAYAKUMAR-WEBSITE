@@ -36,7 +36,7 @@ function useSpin(enabled: boolean, speed: number) {
 function Sprout({ spin }: { spin: boolean }) {
   const ref = useSpin(spin, 0.35);
   return (
-    <group ref={ref} position={[0, -0.2, 0]}>
+    <group ref={ref} position={[0, 0.15, 0]}>
       {/* soil mound */}
       <mesh position={[0, -1.05, 0]} scale={[1.1, 0.22, 0.8]}>
         <sphereGeometry args={[1, 32, 16]} />
@@ -65,7 +65,7 @@ const LEAF_LAYOUT: Array<{ pos: [number, number, number]; rot: [number, number, 
   { pos: [0.45, 0.45, -0.1], rot: [0, 0, -0.9], color: PALETTE.leafDeep },
   { pos: [-0.25, 0.85, 0.2], rot: [0.3, 0, 0.35], color: PALETTE.leafDeep },
   { pos: [0.3, 0.95, -0.2], rot: [-0.3, 0, -0.35], color: PALETTE.leaf },
-  { pos: [0, 1.2, 0], rot: [0, 0, 0], color: PALETTE.gold },
+  { pos: [0, 1.2, 0], rot: [0, 0, 0], color: PALETTE.leafDeep },
 ];
 
 function Leaves({ spin }: { spin: boolean }) {

@@ -247,7 +247,9 @@ export default function HomePage() {
       {/* 5 · Nature's Pharmacy — swipeable botanical rail */}
       <section aria-labelledby="pharmacy-heading" className="relative bg-deep-botanical py-24 text-warm-ivory sm:py-28">
         <div className="pointer-events-none absolute inset-0 vein-pattern opacity-30" aria-hidden="true" />
-        <Botanical3D variant="leaves" className="relative mx-auto mb-4 h-44 w-44 sm:h-52 sm:w-52" />
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Botanical3D variant="leaves" className="mb-4 h-44 w-44 sm:h-52 sm:w-52" />
+        </div>
         <HorizontalRail
           label="Nature's Pharmacy gallery"
           theme="dark"
