@@ -18,13 +18,11 @@ export function CategoryPhoto({
       className={`relative overflow-hidden bg-deep-botanical ${
         isDark ? "" : "shadow-[0_16px_40px_rgba(18,61,42,0.12)]"
       }`}
-      style={{ height: "clamp(360px, 42vw, 500px)" }}
     >
       <img
         src={photo.src}
         alt={photo.alt}
-        className="absolute inset-0 z-0 block object-cover"
-        style={{ width: "100%", height: "100%", maxWidth: "none" }}
+        className="block aspect-[4/5] w-full object-cover"
       />
       <div
         className="pointer-events-none absolute inset-3 z-20 border border-herbal-gold/45"
