@@ -109,7 +109,7 @@ export function CinematicBotanicalIntro({ onComplete }: Props) {
       <div className="cinematic-atmosphere" aria-hidden="true" />
       <div className="cinematic-grain" aria-hidden="true" />
       <div className="cinematic-particles" aria-hidden="true">
-        {Array.from({ length: 18 }, (_, index) => <i key={index} style={{ "--particle-index": index } as CSSProperties} />)}
+        {Array.from({ length: 18 }, (_, index) => <i key={index} style={{ "--particle-index": index } as CSSProperties & { "--particle-index": number }} />)}
       </div>
 
       <button className="cinematic-skip" type="button" onClick={finish}>
