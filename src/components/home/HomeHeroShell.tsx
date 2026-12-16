@@ -99,8 +99,8 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
           preload="auto"
           aria-hidden="true"
         >
-          <source src="/videos/hero-1080.webm" type="video/webm" />
-          <source src="/videos/hero-1080.mp4" type="video/mp4" />
+          <source src="/videos/hero-loop.webm" type="video/webm" />
+          <source src="/videos/hero-loop.mp4" type="video/mp4" />
         </video>
       </div>
       <div
