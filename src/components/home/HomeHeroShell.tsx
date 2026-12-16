@@ -1,13 +1,10 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowDown, MapPin, Phone } from "lucide-react";
-import {
-  IntroController,
-  ReplayIntroButton,
-} from "@/components/intro/SeedToTreeIntro";
+import { CinematicBotanicalIntro } from "@/components/intro/CinematicBotanicalIntro";
 import { CLINIC_INFO } from "@/content/clinic";
 import { getGsap, MOTION_QUERIES } from "@/lib/gsap";
 
@@ -144,7 +141,7 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
             <span>Explore Treatments</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
-          <ReplayIntroButton onClick={onReplay} />
+          <button type="button" onClick={onReplay} className="inline-flex items-center gap-2 border border-herbal-gold/35 px-4 py-3.5 text-xs font-medium text-herbal-gold transition-colors hover:border-herbal-gold hover:bg-herbal-gold/10">Replay botanical story</button>
         </div>
 
         {/* Identity strip — essential information, never animated away */}
@@ -179,9 +176,17 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
 }
 
 export function HomeHeroShell() {
+  const [introOpen, setIntroOpen] = useState(true);
+
+  const replayIntro = () => {
+    try { sessionStorage.removeItem("msn_cinematic_botanical_seen_v2"); } catch { /* storage may be unavailable */ }
+    setIntroOpen(true);
+  };
+
   return (
-    <IntroController>
-      {(openReplay) => <CinematicHero onReplay={openReplay} />}
-    </IntroController>
+    <>
+      {introOpen && <CinematicBotanicalIntro onComplete={() => setIntroOpen(false)} />}
+      <CinematicHero onReplay={replayIntro} />
+    </>
   );
 }
