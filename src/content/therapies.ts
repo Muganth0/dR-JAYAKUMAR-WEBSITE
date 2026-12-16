@@ -55,7 +55,9 @@ export const THERAPIES: TherapyItem[] = [
       "Post-injury mobility restoration support in coordination with practitioner evaluation.",
       "Respects clinical boundaries—serious acute trauma requires prompt hospital care.",
     ],
-    image: null,
-    imageAlt: "",
+    image: "/images/therapies/rehabilitation-oil-therapy.jpg",
+    imageAlt:
+      "Practitioner applying warm herbal oil to a patient's forearm in a calm traditional therapy room",
   },
 ];
+

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { MobileContactBar } from "@/components/layout/MobileContactBar";
+import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import { CLINIC_INFO } from "@/content/clinic";
 import {
   getClinicJsonLd,
@@ -53,6 +54,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col bg-warm-ivory text-ink-forest">
+        <LanguageProvider>
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-herbal-gold focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-deep-botanical"
@@ -73,7 +75,9 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
+        </LanguageProvider>
       </body>
     </html>
   );
 }
+

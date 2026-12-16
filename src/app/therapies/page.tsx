@@ -7,7 +7,7 @@ import {
   ContactActionGroup,
   PageHeroBanner,
 } from "@/components/ui/MotionPrimitives";
-import { BotanicalPlate } from "@/components/ui/BotanicalPlate";
+import { ConceptualMobilityPlate } from "@/components/ui/ConceptualMobilityPlate";
 import { THERAPIES } from "@/content/therapies";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -64,7 +64,7 @@ export default function TherapiesPage() {
                         className="object-cover"
                       />
                     ) : (
-                      <BotanicalPlate variant="Rehabilitation" tone="forest" />
+                      <ConceptualMobilityPlate />
                     )}
                   </div>
 
@@ -125,3 +125,4 @@ export default function TherapiesPage() {
     </>
   );
 }
+

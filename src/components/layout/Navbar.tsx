@@ -7,11 +7,13 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Phone, MessageCircle, MapPin } from "lucide-react";
 import { CLINIC_INFO } from "@/content/clinic";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export function Navbar() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { language, setLanguage, copy, navLabel } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -79,7 +81,7 @@ export function Navbar() {
                     : "text-warm-ivory/85 hover:text-herbal-gold"
                 }`}
               >
-                {item.label}
+                {navLabel(item.label)}
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-pill"
@@ -98,8 +100,27 @@ export function Navbar() {
             className="hidden items-center gap-2 bg-herbal-gold px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-deep-botanical transition-colors duration-300 hover:bg-champagne whitespace-nowrap sm:inline-flex"
           >
             <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Call Clinic</span>
+            <span>{copy.callClinic}</span>
           </a>
+
+          <div className="hidden items-center border border-herbal-gold/30 sm:flex" aria-label={copy.language}>
+            <button
+              type="button"
+              onClick={() => setLanguage("en")}
+              aria-pressed={language === "en"}
+              className={`px-2.5 py-2 text-[11px] font-semibold transition-colors ${language === "en" ? "bg-herbal-gold text-deep-botanical" : "text-soft-sage hover:text-herbal-gold"}`}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage("ta")}
+              aria-pressed={language === "ta"}
+              className={`px-2.5 py-2 text-[11px] font-semibold transition-colors ${language === "ta" ? "bg-herbal-gold text-deep-botanical" : "text-soft-sage hover:text-herbal-gold"}`}
+            >
+              தமிழ்
+            </button>
+          </div>
 
           <button
             type="button"
@@ -144,7 +165,7 @@ export function Navbar() {
                           : "text-warm-ivory/90 hover:bg-forest-green/50 hover:text-herbal-gold"
                       }`}
                     >
-                      <span>{item.label}</span>
+                      <span>{navLabel(item.label)}</span>
                       <span className="text-xs text-herbal-gold/60" aria-hidden="true">
                         →
                       </span>
@@ -152,6 +173,14 @@ export function Navbar() {
                   );
                 })}
               </nav>
+
+              <div className="flex items-center justify-between border-t border-herbal-gold/15 pt-4">
+                <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-soft-sage/75">{copy.language}</span>
+                <div className="flex border border-herbal-gold/30" aria-label={copy.language}>
+                  <button type="button" onClick={() => setLanguage("en")} aria-pressed={language === "en"} className={`px-3 py-2 text-xs font-semibold ${language === "en" ? "bg-herbal-gold text-deep-botanical" : "text-soft-sage"}`}>EN</button>
+                  <button type="button" onClick={() => setLanguage("ta")} aria-pressed={language === "ta"} className={`px-3 py-2 text-xs font-semibold ${language === "ta" ? "bg-herbal-gold text-deep-botanical" : "text-soft-sage"}`}>தமிழ்</button>
+                </div>
+              </div>
 
               <div className="border-t border-herbal-gold/15 pt-4">
                 <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.2em] text-soft-sage/75">
@@ -163,7 +192,7 @@ export function Navbar() {
                     className="flex items-center justify-center gap-2 bg-herbal-gold px-4 py-3 text-sm font-semibold text-deep-botanical"
                   >
                     <Phone className="h-4 w-4" aria-hidden="true" />
-                    <span>Call Clinic</span>
+                  <span>{copy.callClinic}</span>
                   </a>
                   <a
                     href={CLINIC_INFO.contact.whatsappHref}
@@ -172,7 +201,7 @@ export function Navbar() {
                     className="flex items-center justify-center gap-2 border border-herbal-gold/40 bg-forest-green/60 px-4 py-3 text-sm font-medium text-warm-ivory"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>WhatsApp Us</span>
+                    <span>{copy.whatsapp}</span>
                   </a>
                   <a
                     href={CLINIC_INFO.contact.directionsHref}
@@ -181,7 +210,7 @@ export function Navbar() {
                     className="flex items-center justify-center gap-2 border border-soft-sage/30 px-4 py-3 text-sm font-medium text-soft-sage"
                   >
                     <MapPin className="h-4 w-4" aria-hidden="true" />
-                    <span>Get Directions</span>
+                    <span>{copy.directions}</span>
                   </a>
                 </div>
               </div>
@@ -192,3 +221,4 @@ export function Navbar() {
     </header>
   );
 }
+

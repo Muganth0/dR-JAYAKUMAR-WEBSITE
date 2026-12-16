@@ -3,13 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { HomeHeroShell } from "@/components/home/HomeHeroShell";
-import { INTRO_PREPAINT_SCRIPT } from "@/components/intro/SeedToTreeIntro";
 import {
   BotanicalReveal,
   ContactActionGroup,
   SectionHeading,
 } from "@/components/ui/MotionPrimitives";
-import { BotanicalPlate } from "@/components/ui/BotanicalPlate";
+import { ConceptualMobilityPlate } from "@/components/ui/ConceptualMobilityPlate";
+import { CategoryPhoto } from "@/components/botanical/CategoryPhoto";
 import { ScrollColorText } from "@/components/motion/ScrollColorText";
 import { ImpactBand, type ImpactFigure } from "@/components/motion/ImpactBand";
 import { ImageReveal } from "@/components/motion/ImageReveal";
@@ -67,9 +67,6 @@ export default function HomePage() {
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: INTRO_PREPAINT_SCRIPT }} />
-      <div className="intro-veil" aria-hidden="true" />
-
       <HomeHeroShell />
 
       {/* 1 · Philosophy — progressive editorial statement */}
@@ -220,7 +217,7 @@ export default function HomePage() {
                         className="object-cover"
                       />
                     ) : (
-                      <BotanicalPlate variant="Rehabilitation" tone="forest" />
+                      <ConceptualMobilityPlate />
                     )}
                   </ImageReveal>
                   <BotanicalReveal className="lg:col-span-5">
@@ -267,22 +264,29 @@ export default function HomePage() {
             ? plants.map((plant) => <PlantCard key={plant.slug} plant={plant} />)
             : BOTANICAL_CATEGORIES.map((cat) => (
                 <div key={cat} className="w-[72vw] max-w-[340px] sm:w-[300px]">
-                  <div className="aspect-[4/5]">
-                    <BotanicalPlate variant={cat} tone="forest" label={cat} />
-                  </div>
+                  <CategoryPhoto category={cat} />
                   <h3 className="mt-5 font-serif text-2xl text-warm-ivory">{cat}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-soft-sage/80">{BOTANICAL_CATEGORY_NOTES[cat]}</p>
                 </div>
               ))}
         </HorizontalRail>
         <div className="relative mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/natures-pharmacy"
-            className="group inline-flex items-center gap-2 border-b border-herbal-gold pb-1 text-sm font-semibold text-herbal-gold hover:text-champagne"
-          >
-            <span>Visit Nature&apos;s Pharmacy</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link
+              href="/natures-pharmacy"
+              className="group inline-flex items-center gap-2 border-b border-herbal-gold pb-1 text-sm font-semibold text-herbal-gold hover:text-champagne"
+            >
+              <span>Visit Nature&apos;s Pharmacy</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 border-b border-soft-sage/40 pb-1 text-sm font-medium text-soft-sage hover:border-herbal-gold hover:text-herbal-gold"
+            >
+              Ask the clinic about a plant
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -395,3 +399,4 @@ export default function HomePage() {
     </>
   );
 }
+
