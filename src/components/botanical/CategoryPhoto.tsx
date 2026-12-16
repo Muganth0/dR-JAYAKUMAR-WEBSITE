@@ -26,19 +26,11 @@ export function CategoryPhoto({
         style={{ backgroundImage: `url(${photo.src})` }}
       />
       <div
-        className="pointer-events-none absolute inset-0 z-10"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(5, 22, 14, 0.08) 20%, rgba(5, 22, 14, 0.22) 52%, rgba(5, 22, 14, 0.82) 100%)",
-        }}
-        aria-hidden="true"
-      />
-      <div
         className="pointer-events-none absolute inset-3 z-20 border border-herbal-gold/45"
         aria-hidden="true"
       />
       <span
-        className="absolute right-7 bottom-7 z-20 font-serif text-lg italic tracking-wide text-champagne"
+        className="absolute right-7 bottom-7 z-20 font-serif text-lg italic tracking-wide text-champagne [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]"
         aria-hidden="true"
       >
         {category}
