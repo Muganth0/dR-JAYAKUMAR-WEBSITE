@@ -352,3 +352,6 @@ html[data-intro="pending"] .intro-veil {
   .cinematic-intro { display:none !important; }
   .cinematic-particles i,.cinematic-progress i { animation:none !important; }
 }
+
+/* Keep animated elements hidden until GSAP establishes their first frame. */
+.botanical-seed,.botanical-roots,.botanical-sprout,.botanical-canopy,.botanical-trunk,.botanical-brand,.botanical-caption { visibility:hidden; }
