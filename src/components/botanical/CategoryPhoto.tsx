@@ -29,7 +29,11 @@ export function CategoryPhoto({
         className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.035]"
       />
       <div
-        className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(180deg,rgba(5,22,14,0.08)_20%,rgba(5,22,14,0.22)_52%,rgba(5,22,14,0.82)_100%)]"
+        className="pointer-events-none absolute inset-0 z-10"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(5, 22, 14, 0.08) 20%, rgba(5, 22, 14, 0.22) 52%, rgba(5, 22, 14, 0.82) 100%)",
+        }}
         aria-hidden="true"
       />
       <div
@@ -45,4 +49,3 @@ export function CategoryPhoto({
     </div>
   );
 }
-
