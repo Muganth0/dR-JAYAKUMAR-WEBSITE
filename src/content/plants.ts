@@ -59,7 +59,7 @@ export const BOTANICAL_CATEGORY_PHOTOS: Record<
     alt: "Tulsi leaves and delicate flower buds in a shaded garden",
   },
   Roots: {
-    src: "/images/botanical/categories/roots.jpg",
+    src: "/images/botanical/categories/root-photo.jpg",
     alt: "Fresh turmeric rhizomes resting in rich garden soil",
   },
   Flowers: {
@@ -67,11 +67,11 @@ export const BOTANICAL_CATEGORY_PHOTOS: Record<
     alt: "A red hibiscus flower and bud against soft green foliage",
   },
   Seeds: {
-    src: "/images/botanical/categories/seeds.jpg",
+    src: "/images/botanical/categories/seed-photo.jpg",
     alt: "Fenugreek seeds arranged on a weathered stone surface",
   },
   Bark: {
-    src: "/images/botanical/categories/bark.jpg",
+    src: "/images/botanical/categories/bark-photo.jpg",
     alt: "Textured bark on a mature tree in a shaded grove",
   },
   Fruits: {
