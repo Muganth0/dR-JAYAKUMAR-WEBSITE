@@ -179,7 +179,7 @@ export function HomeHeroShell() {
   const [introOpen, setIntroOpen] = useState(true);
 
   const replayIntro = () => {
-    try { sessionStorage.removeItem("msn_cinematic_botanical_seen_v3"); } catch { /* storage may be unavailable */ }
+    try { sessionStorage.removeItem("msn_cinematic_botanical_seen_v4"); } catch { /* storage may be unavailable */ }
     setIntroOpen(true);
   };
 
