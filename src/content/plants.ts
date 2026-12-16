@@ -55,27 +55,27 @@ export const BOTANICAL_CATEGORY_PHOTOS: Record<
   BotanicalImage
 > = {
   Leaves: {
-    src: "/images/botanical/categories/leaves.png",
+    src: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=88",
     alt: "Tulsi leaves and delicate flower buds in a shaded garden",
   },
   Roots: {
-    src: "/images/botanical/categories/roots.png",
+    src: "https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&w=1200&q=88",
     alt: "Fresh turmeric rhizomes resting in rich garden soil",
   },
   Flowers: {
-    src: "/images/botanical/categories/flowers.png",
+    src: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1200&q=88",
     alt: "A red hibiscus flower and bud against soft green foliage",
   },
   Seeds: {
-    src: "/images/botanical/categories/seeds.png",
+    src: "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=88",
     alt: "Fenugreek seeds arranged on a weathered stone surface",
   },
   Bark: {
-    src: "/images/botanical/categories/bark.png",
+    src: "https://images.unsplash.com/photo-1473445361085-b9a07f55608b?auto=format&fit=crop&w=1200&q=88",
     alt: "Textured bark on a mature tree in a shaded grove",
   },
   Fruits: {
-    src: "/images/botanical/categories/fruits.png",
+    src: "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=1200&q=88",
     alt: "Indian gooseberries growing on a leafy branch",
   },
 };
@@ -270,3 +270,4 @@ export function getPublicPlants(): BotanicalEntry[] {
 export function getPublicPlantBySlug(slug: string): BotanicalEntry | undefined {
   return getPublicPlants().find((plant) => plant.slug === slug);
 }
+
