@@ -46,6 +46,40 @@ export const BOTANICAL_CATEGORIES: BotanicalCategory[] = [
   "Fruits",
 ];
 
+/**
+ * Editorial category photographs. These illustrate a plant part, rather than
+ * representing the subject of any individual plant profile.
+ */
+export const BOTANICAL_CATEGORY_PHOTOS: Record<
+  BotanicalCategory,
+  BotanicalImage
+> = {
+  Leaves: {
+    src: "/images/botanical/categories/leaves.png",
+    alt: "Tulsi leaves and delicate flower buds in a shaded garden",
+  },
+  Roots: {
+    src: "/images/botanical/categories/roots.png",
+    alt: "Fresh turmeric rhizomes resting in rich garden soil",
+  },
+  Flowers: {
+    src: "/images/botanical/categories/flowers.png",
+    alt: "A red hibiscus flower and bud against soft green foliage",
+  },
+  Seeds: {
+    src: "/images/botanical/categories/seeds.png",
+    alt: "Fenugreek seeds arranged on a weathered stone surface",
+  },
+  Bark: {
+    src: "/images/botanical/categories/bark.png",
+    alt: "Textured bark on a mature tree in a shaded grove",
+  },
+  Fruits: {
+    src: "/images/botanical/categories/fruits.png",
+    alt: "Indian gooseberries growing on a leafy branch",
+  },
+};
+
 export const BOTANICAL_PLANTS: BotanicalEntry[] = [
   {
     slug: "tulsi-holy-basil",
@@ -236,3 +270,4 @@ export function getPublicPlants(): BotanicalEntry[] {
 export function getPublicPlantBySlug(slug: string): BotanicalEntry | undefined {
   return getPublicPlants().find((plant) => plant.slug === slug);
 }
+

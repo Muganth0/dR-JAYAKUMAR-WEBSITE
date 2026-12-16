@@ -9,6 +9,7 @@ import {
   SectionHeading,
 } from "@/components/ui/MotionPrimitives";
 import { BotanicalPlate } from "@/components/ui/BotanicalPlate";
+import { CategoryPhoto } from "@/components/botanical/CategoryPhoto";
 import { ScrollColorText } from "@/components/motion/ScrollColorText";
 import { ImpactBand, type ImpactFigure } from "@/components/motion/ImpactBand";
 import { ImageReveal } from "@/components/motion/ImageReveal";
@@ -263,9 +264,7 @@ export default function HomePage() {
             ? plants.map((plant) => <PlantCard key={plant.slug} plant={plant} />)
             : BOTANICAL_CATEGORIES.map((cat) => (
                 <div key={cat} className="w-[72vw] max-w-[340px] sm:w-[300px]">
-                  <div className="aspect-[4/5]">
-                    <BotanicalPlate variant={cat} tone="forest" label={cat} />
-                  </div>
+                  <CategoryPhoto category={cat} />
                   <h3 className="mt-5 font-serif text-2xl text-warm-ivory">{cat}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-soft-sage/80">{BOTANICAL_CATEGORY_NOTES[cat]}</p>
                 </div>
@@ -391,3 +390,4 @@ export default function HomePage() {
     </>
   );
 }
+

@@ -2,7 +2,7 @@ import React from "react";
 import { ShieldAlert } from "lucide-react";
 import { PageHeroBanner } from "@/components/ui/MotionPrimitives";
 import { PharmacyExplorer } from "@/components/botanical/PharmacyExplorer";
-import { BotanicalPlate } from "@/components/ui/BotanicalPlate";
+import { CategoryPhoto } from "@/components/botanical/CategoryPhoto";
 import { HorizontalRail } from "@/components/motion/HorizontalRail";
 import {
   BOTANICAL_CATEGORIES,
@@ -75,9 +75,7 @@ export default function NaturesPharmacyPage() {
           <HorizontalRail label="Plant parts gallery" className="mt-4">
             {BOTANICAL_CATEGORIES.map((cat) => (
               <div key={cat} className="w-[72vw] max-w-[340px] sm:w-[300px]">
-                <div className="aspect-[4/5]">
-                  <BotanicalPlate variant={cat} label={cat} />
-                </div>
+                <CategoryPhoto category={cat} theme="light" />
                 <h3 className="mt-5 font-serif text-2xl text-forest-green">{cat}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                   {BOTANICAL_CATEGORY_NOTES[cat]}
@@ -90,3 +88,4 @@ export default function NaturesPharmacyPage() {
     </>
   );
 }
+
