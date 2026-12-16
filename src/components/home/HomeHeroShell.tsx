@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowDown, MapPin, Phone } from "lucide-react";
+import { ArrowRight, ArrowDown, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CinematicBotanicalIntro } from "@/components/intro/CinematicBotanicalIntro";
 import { CLINIC_INFO } from "@/content/clinic";
 import { getGsap, MOTION_QUERIES } from "@/lib/gsap";
@@ -134,6 +134,16 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
             <Phone className="h-4 w-4" aria-hidden="true" />
             <span>Call Clinic · {CLINIC_INFO.contact.primaryPhoneDisplay}</span>
           </a>
+          <a
+            href={CLINIC_INFO.contact.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2.5 border border-herbal-gold/45 bg-forest-green/55 px-6 py-3.5 text-sm font-medium text-warm-ivory transition-colors hover:border-herbal-gold hover:text-herbal-gold"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            <span>WhatsApp the clinic</span>
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
           <Link
             href="/treatments"
             className="group inline-flex items-center gap-2 border border-warm-ivory/35 px-6 py-3.5 text-sm font-medium text-warm-ivory transition-colors hover:border-herbal-gold hover:text-herbal-gold"
@@ -190,3 +200,4 @@ export function HomeHeroShell() {
     </>
   );
 }
+

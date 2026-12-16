@@ -271,13 +271,22 @@ export default function HomePage() {
               ))}
         </HorizontalRail>
         <div className="relative mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/natures-pharmacy"
-            className="group inline-flex items-center gap-2 border-b border-herbal-gold pb-1 text-sm font-semibold text-herbal-gold hover:text-champagne"
-          >
-            <span>Visit Nature&apos;s Pharmacy</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link
+              href="/natures-pharmacy"
+              className="group inline-flex items-center gap-2 border-b border-herbal-gold pb-1 text-sm font-semibold text-herbal-gold hover:text-champagne"
+            >
+              <span>Visit Nature&apos;s Pharmacy</span>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 border-b border-soft-sage/40 pb-1 text-sm font-medium text-soft-sage hover:border-herbal-gold hover:text-herbal-gold"
+            >
+              Ask the clinic about a plant
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </section>
 
