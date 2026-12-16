@@ -76,7 +76,6 @@ export const CLINIC_INFO = {
     { label: "Home", href: "/" },
     { label: "About Us", href: "/about" },
     { label: "Treatments", href: "/treatments" },
-    { label: "Nature's Pharmacy", href: "/natures-pharmacy" },
     { label: "Therapies", href: "/therapies" },
     { label: "Patient Experiences", href: "/patient-experiences" },
     { label: "FAQs", href: "/faq" },
@@ -134,3 +133,4 @@ export const CLINIC_INFO = {
     },
   ] satisfies VerificationItem[],
 } as const;
+
