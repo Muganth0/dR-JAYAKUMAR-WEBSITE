@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, SkipForward } from "lucide-react";
 import gsap from "gsap";
 import { useReducedMotion } from "framer-motion";
@@ -106,7 +106,7 @@ export function CinematicBotanicalIntro({ onComplete }: Props) {
       <div className="cinematic-atmosphere" aria-hidden="true" />
       <div className="cinematic-grain" aria-hidden="true" />
       <div className="cinematic-particles" aria-hidden="true">
-        {Array.from({ length: 18 }, (_, index) => <i key={index} style={{ "--particle-index": index } as React.CSSProperties} />)}
+        {Array.from({ length: 18 }, (_, index) => <i key={index} style={{ "--particle-index": index } as CSSProperties} />)}
       </div>
 
       <button className="cinematic-skip" type="button" onClick={finish}>
