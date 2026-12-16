@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Clock, MapPin } from "lucide-react";
 import { HomeHeroShell } from "@/components/home/HomeHeroShell";
-import { INTRO_PREPAINT_SCRIPT } from "@/components/intro/SeedToTreeIntro";
 import {
   BotanicalReveal,
   ContactActionGroup,
@@ -67,9 +66,6 @@ export default function HomePage() {
 
   return (
     <>
-      <script dangerouslySetInnerHTML={{ __html: INTRO_PREPAINT_SCRIPT }} />
-      <div className="intro-veil" aria-hidden="true" />
-
       <HomeHeroShell />
 
       {/* 1 · Philosophy — progressive editorial statement */}
