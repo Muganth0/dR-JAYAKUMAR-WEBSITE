@@ -505,3 +505,110 @@ html[data-intro="pending"] .intro-veil {
 @media (prefers-reduced-motion: reduce) {
   .editorial-intro__image { transform: none !important; }
 }
+
+
+/* Full-bleed botanical film intro. The film ends directly into the homepage. */
+.video-intro {
+  display: block;
+  background: #06130d;
+  color: #f5f1e7;
+}
+.video-intro__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #06130d;
+}
+.video-intro__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(4, 17, 11, .48), transparent 75%),
+    linear-gradient(0deg, rgba(4, 15, 10, .66), transparent 48%, rgba(4, 15, 10, .12));
+}
+.video-intro__brand {
+  position: absolute;
+  left: clamp(28px, 7vw, 104px);
+  bottom: clamp(52px, 10vh, 100px);
+  max-width: min(720px, 82vw);
+  pointer-events: none;
+  text-shadow: 0 2px 24px rgba(0,0,0,.3);
+}
+.video-intro__brand p {
+  margin: 0 0 18px;
+  color: #e0ca96;
+  font: 600 9px/1.5 var(--font-inter), sans-serif;
+  letter-spacing: .24em;
+}
+.video-intro__brand p span { padding: 0 .6em; }
+.video-intro__rule {
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin-bottom: 18px;
+  background: #d9c18b;
+}
+.video-intro__brand h1 {
+  margin: 0;
+  color: #f5f1e7;
+  font: 500 clamp(2.7rem, 5.6vw, 5.7rem)/.95 var(--font-cormorant), Georgia, serif;
+  letter-spacing: -.035em;
+}
+.video-intro__brand h2 {
+  margin: 10px 0 20px;
+  color: #e0ca96;
+  font: italic 400 clamp(1.55rem, 3vw, 2.8rem)/1.05 var(--font-cormorant), Georgia, serif;
+}
+.video-intro__brand small {
+  color: rgba(245,241,231,.82);
+  font: 600 8px/1.5 var(--font-inter), sans-serif;
+  letter-spacing: .2em;
+}
+.video-intro__skip {
+  top: max(28px, env(safe-area-inset-top));
+  right: max(28px, env(safe-area-inset-right));
+  border-radius: 999px;
+  border-color: rgba(245,241,231,.48);
+  background: rgba(4,17,11,.34);
+  font-size: 9px;
+  letter-spacing: .18em;
+}
+.video-intro__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  transform-origin: left;
+  background: linear-gradient(90deg, #b99a5d, #ead9ae);
+  animation: video-intro-progress 8s linear forwards;
+}
+@keyframes video-intro-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (max-width: 767px) {
+  .video-intro__media { object-position: 54% center; }
+  .video-intro__shade {
+    background:
+      linear-gradient(0deg, rgba(4,15,10,.78), rgba(4,15,10,.08) 74%),
+      linear-gradient(90deg, rgba(4,17,11,.2), transparent);
+  }
+  .video-intro__brand {
+    left: 7vw;
+    bottom: max(12vh, 64px);
+    max-width: 86vw;
+  }
+  .video-intro__brand p { max-width: 260px; font-size: 8px; letter-spacing: .16em; }
+  .video-intro__brand h1 { font-size: clamp(2.8rem, 12vw, 4.6rem); }
+  .video-intro__brand h2 { font-size: clamp(1.55rem, 6.5vw, 2.25rem); }
+  .video-intro__brand small { display: block; max-width: 270px; font-size: 7px; letter-spacing: .15em; }
+  .video-intro__skip { top: max(18px, env(safe-area-inset-top)); right: 18px; padding: 10px 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-intro__progress { animation: none; }
+}
