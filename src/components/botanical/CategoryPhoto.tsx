@@ -1,4 +1,3 @@
-import Image from "next/image";
 import {
   BOTANICAL_CATEGORY_PHOTOS,
   type BotanicalCategory,
@@ -20,13 +19,11 @@ export function CategoryPhoto({
         isDark ? "" : "shadow-[0_16px_40px_rgba(18,61,42,0.12)]"
       }`}
     >
-      <Image
-        src={photo.src}
-        alt={photo.alt}
-        width={768}
-        height={1024}
-        sizes="(max-width: 640px) 72vw, 300px"
-        className="absolute inset-0 z-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.035]"
+      <div
+        role="img"
+        aria-label={photo.alt}
+        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.035]"
+        style={{ backgroundImage: `url(${photo.src})` }}
       />
       <div
         className="pointer-events-none absolute inset-0 z-10"
