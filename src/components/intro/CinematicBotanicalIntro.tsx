@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { ArrowRight, SkipForward } from "lucide-react";
+import { SkipForward } from "lucide-react";
 import gsap from "gsap";
 import { useReducedMotion } from "framer-motion";
 
@@ -19,12 +19,10 @@ type Props = { onComplete: () => void };
 export function CinematicBotanicalIntro({ onComplete }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [caption, setCaption] = useState(captions[0]);
-  const [active, setActive] = useState(true);
   const reducedMotion = useReducedMotion();
 
   const finish = () => {
     try { sessionStorage.setItem(SEEN_KEY, "1"); } catch { /* storage may be unavailable */ }
-    setActive(false);
     onComplete();
   };
 
@@ -39,7 +37,6 @@ export function CinematicBotanicalIntro({ onComplete }: Props) {
     let seen = false;
     try { seen = sessionStorage.getItem(SEEN_KEY) === "1"; } catch { /* continue with intro */ }
     if (seen) {
-      setActive(false);
       onComplete();
       return;
     }
@@ -101,8 +98,6 @@ export function CinematicBotanicalIntro({ onComplete }: Props) {
   // Intentionally runs once: the intro is a one-time session experience.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  if (!active) return null;
 
   return (
     <div ref={root} className="cinematic-intro" role="dialog" aria-modal="true" aria-label="Maadurai Siddha botanical opening">
