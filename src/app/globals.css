@@ -47,6 +47,7 @@
   --text-headline--line-height: 1.05;
   --text-statement: clamp(1.6rem, 1.1rem + 2.1vw, 3.1rem);
   --text-statement--line-height: 1.22;
+  --measure-copy: 68ch;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -78,6 +79,40 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-size: 1rem;
+  line-height: 1.65;
+  letter-spacing: -0.008em;
+}
+
+/* Quiet luxury editorial type treatment: expressive serif display, precise sans copy. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+h4,
+h5,
+h6 {
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+main p {
+  max-width: var(--measure-copy);
+}
+
+button,
+nav,
+label {
+  letter-spacing: 0.01em;
 }
 
 ::selection {
@@ -101,9 +136,10 @@ body {
 
 /* Editorial eyebrow label */
 .eyebrow {
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.28em;
+  line-height: 1.25;
   text-transform: uppercase;
 }
 
@@ -612,3 +648,4 @@ html[data-intro="pending"] .intro-veil {
 @media (prefers-reduced-motion: reduce) {
   .video-intro__progress { animation: none; }
 }
+
