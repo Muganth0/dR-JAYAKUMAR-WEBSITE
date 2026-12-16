@@ -29,6 +29,8 @@ export function CinematicBotanicalIntro({ onComplete }: Props) {
   };
 
   useEffect(() => {
+    const previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
     if (reducedMotion) {
       finish();
       return;
@@ -92,6 +94,7 @@ export function CinematicBotanicalIntro({ onComplete }: Props) {
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
+      document.documentElement.style.overflow = previousOverflow;
       mm.revert();
       timeline.kill();
     };
