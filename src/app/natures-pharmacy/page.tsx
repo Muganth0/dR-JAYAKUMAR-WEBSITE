@@ -1,1 +1,97 @@
-import React from "react";\nimport { ShieldAlert } from "lucide-react";\nimport { PageHeroBanner } from "@/components/ui/MotionPrimitives";\nimport { PharmacyExplorer } from "@/components/botanical/PharmacyExplorer";\nimport { CategoryPhoto } from "@/components/botanical/CategoryPhoto";\nimport { HorizontalRail } from "@/components/motion/HorizontalRail";\nimport {\n  BOTANICAL_CATEGORIES,\n  BOTANICAL_CATEGORY_NOTES,\n  getPublicPlants,\n} from "@/content/plants";\nimport { isContentPreviewEnabled } from "@/content/publication";\nimport { createPageMetadata } from "@/lib/seo";\n\nexport const metadata = createPageMetadata({\n  title: "Nature's Pharmacy",\n  description:\n    "An educational botanical directory from Maadurai Siddha Maruthuva Nilayam, Avadi, introducing the leaves, roots, flowers, seeds, bark and fruits described in traditional Siddha texts.",\n  path: "/natures-pharmacy",\n});\n\nexport default function NaturesPharmacyPage() {\n  const plants = getPublicPlants();\n  const preview = isContentPreviewEnabled();\n\n  return (\n    <>\n      <PageHeroBanner\n        eyebrow="Educational botanical directory"\n        title="Nature's Pharmacy"\n        subtitle="The botanical heritage of leaves, roots, flowers, seeds, bark and fruits described in traditional Siddha and Ayurvedic knowledge."\n        breadcrumb="Nature's Pharmacy"\n      />\n\n      <section className="botanical-grain bg-warm-ivory py-16 sm:py-24">\n        <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">\n          <div className="flex items-start gap-4 border-l-2 border-herbal-gold bg-paper p-6 sm:p-7">\n            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-earth-brown" aria-hidden="true" />\n            <div className="space-y-2 text-sm leading-relaxed text-ink-muted">\n              <p className="font-semibold text-forest-green">Educational information only</p>\n              <p>\n                Nothing in this directory is a recommendation to prepare or take\n                any plant. Suitability depends on the individual and must be\n                assessed in person by a qualified practitioner. Plants can interact\n                with medicines and health conditions.\n              </p>\n              {preview && (\n                <p className="font-semibold text-clay">\n                  Reviewer preview is on: unpublished entries are visible locally only.\n                </p>\n              )}\n            </div>\n          </div>\n\n          {plants.length > 0 ? (\n            <PharmacyExplorer plants={plants} />\n          ) : (\n            <div>\n              <div className="max-w-3xl">\n                <h2 className="font-serif text-headline font-medium text-forest-green">\n                  Plant profiles are under practitioner review\n                </h2>\n                <p className="mt-4 text-base leading-relaxed text-ink-muted">\n                  Each plant profile — its names, traditional context, references and\n                  photograph — is published only after the clinic&apos;s practitioner\n                  has reviewed and approved it. Until then, here are the six plant\n                  parts that traditional Siddha texts describe.\n                </p>\n              </div>\n            </div>\n          )}\n        </div>\n\n        {plants.length === 0 && (\n          <HorizontalRail label="Plant parts gallery" className="mt-4">\n            {BOTANICAL_CATEGORIES.map((cat) => (\n              <div key={cat} className="w-[72vw] max-w-[340px] sm:w-[300px]">\n                <CategoryPhoto category={cat} theme="light" />\n                <h3 className="mt-5 font-serif text-2xl text-forest-green">{cat}</h3>\n                <p className="mt-2 text-sm leading-relaxed text-ink-muted">\n                  {BOTANICAL_CATEGORY_NOTES[cat]}\n                </p>\n              </div>\n            ))}\n          </HorizontalRail>\n        )}\n      </section>\n    </>\n  );\n}\n
+MethodException: 
+Line |
+   2 |  … rmacy/page.tsx'); $s=$s.Replace(([char]13+[char]10),[char]10); [Conso …
+     |                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Cannot convert argument "oldChar", with value: "
+", for "Replace" to type "System.Char": "Cannot convert value "
+" to type "System.Char". Error: "String must be exactly one character long.""
+import React from "react";
+import { ShieldAlert } from "lucide-react";
+import { PageHeroBanner } from "@/components/ui/MotionPrimitives";
+import { PharmacyExplorer } from "@/components/botanical/PharmacyExplorer";
+import { CategoryPhoto } from "@/components/botanical/CategoryPhoto";
+import { HorizontalRail } from "@/components/motion/HorizontalRail";
+import {
+  BOTANICAL_CATEGORIES,
+  BOTANICAL_CATEGORY_NOTES,
+  getPublicPlants,
+} from "@/content/plants";
+import { isContentPreviewEnabled } from "@/content/publication";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({
+  title: "Nature's Pharmacy",
+  description:
+    "An educational botanical directory from Maadurai Siddha Maruthuva Nilayam, Avadi, introducing the leaves, roots, flowers, seeds, bark and fruits described in traditional Siddha texts.",
+  path: "/natures-pharmacy",
+});
+
+export default function NaturesPharmacyPage() {
+  const plants = getPublicPlants();
+  const preview = isContentPreviewEnabled();
+
+  return (
+    <>
+      <PageHeroBanner
+        eyebrow="Educational botanical directory"
+        title="Nature's Pharmacy"
+        subtitle="The botanical heritage of leaves, roots, flowers, seeds, bark and fruits described in traditional Siddha and Ayurvedic knowledge."
+        breadcrumb="Nature's Pharmacy"
+      />
+
+      <section className="botanical-grain bg-warm-ivory py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-start gap-4 border-l-2 border-herbal-gold bg-paper p-6 sm:p-7">
+            <ShieldAlert className="mt-0.5 h-5 w-5 shrink-0 text-earth-brown" aria-hidden="true" />
+            <div className="space-y-2 text-sm leading-relaxed text-ink-muted">
+              <p className="font-semibold text-forest-green">Educational information only</p>
+              <p>
+                Nothing in this directory is a recommendation to prepare or take
+                any plant. Suitability depends on the individual and must be
+                assessed in person by a qualified practitioner. Plants can interact
+                with medicines and health conditions.
+              </p>
+              {preview && (
+                <p className="font-semibold text-clay">
+                  Reviewer preview is on: unpublished entries are visible locally only.
+                </p>
+              )}
+            </div>
+          </div>
+
+          {plants.length > 0 ? (
+            <PharmacyExplorer plants={plants} />
+          ) : (
+            <div>
+              <div className="max-w-3xl">
+                <h2 className="font-serif text-headline font-medium text-forest-green">
+                  Plant profiles are under practitioner review
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-ink-muted">
+                  Each plant profile — its names, traditional context, references and
+                  photograph — is published only after the clinic&apos;s practitioner
+                  has reviewed and approved it. Until then, here are the six plant
+                  parts that traditional Siddha texts describe.
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {plants.length === 0 && (
+          <HorizontalRail label="Plant parts gallery" className="mt-4">
+            {BOTANICAL_CATEGORIES.map((cat) => (
+              <div key={cat} className="w-[72vw] max-w-[340px] sm:w-[300px]">
+                <CategoryPhoto category={cat} theme="light" />
+                <h3 className="mt-5 font-serif text-2xl text-forest-green">{cat}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+                  {BOTANICAL_CATEGORY_NOTES[cat]}
+                </p>
+              </div>
+            ))}
+          </HorizontalRail>
+        )}
+      </section>
+    </>
+  );
+}
