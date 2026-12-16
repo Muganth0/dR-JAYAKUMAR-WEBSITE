@@ -68,7 +68,7 @@ export function CinematicBotanicalIntro({ onComplete }: Props) {
         onError={finish}
         aria-label="A seed grows into a flourishing tree"
       >
-        <source src="/videos/maadurai-botanical-intro.mp4" type="video/mp4" />
+        <source src="/video/maadurai-botanical-intro.mp4" type="video/mp4" />
       </video>
       <div className="video-intro__shade" aria-hidden="true" />
       <div className="video-intro__brand" aria-hidden="true">
