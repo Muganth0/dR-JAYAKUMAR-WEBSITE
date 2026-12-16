@@ -8,7 +8,7 @@ import {
   ContactActionGroup,
   SectionHeading,
 } from "@/components/ui/MotionPrimitives";
-import { BotanicalPlate } from "@/components/ui/BotanicalPlate";
+import { ConceptualMobilityPlate } from "@/components/ui/ConceptualMobilityPlate";
 import { CategoryPhoto } from "@/components/botanical/CategoryPhoto";
 import { ScrollColorText } from "@/components/motion/ScrollColorText";
 import { ImpactBand, type ImpactFigure } from "@/components/motion/ImpactBand";
@@ -217,7 +217,7 @@ export default function HomePage() {
                         className="object-cover"
                       />
                     ) : (
-                      <BotanicalPlate variant="Rehabilitation" tone="forest" />
+                      <ConceptualMobilityPlate />
                     )}
                   </ImageReveal>
                   <BotanicalReveal className="lg:col-span-5">
@@ -390,3 +390,4 @@ export default function HomePage() {
     </>
   );
 }
+
