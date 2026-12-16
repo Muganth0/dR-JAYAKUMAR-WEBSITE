@@ -7,6 +7,7 @@ import { ArrowRight, ArrowDown, MapPin, MessageCircle, Phone } from "lucide-reac
 import { CinematicBotanicalIntro } from "@/components/intro/CinematicBotanicalIntro";
 import { CLINIC_INFO } from "@/content/clinic";
 import { getGsap, MOTION_QUERIES } from "@/lib/gsap";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 const HEADLINE: Array<{ word: string; accent?: boolean }> = [
   { word: "The" },
@@ -31,6 +32,7 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
   const sectionRef = useRef<HTMLElement>(null);
   const mediaRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const { copy, language } = useLanguage();
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -103,27 +105,30 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
         className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-end px-4 pt-32 pb-10 sm:px-6 sm:pb-14 lg:px-8"
       >
         <h1 id="hero-heading" className="max-w-5xl">
-          <span className="eyebrow block text-herbal-gold">
-            {CLINIC_INFO.name}
-          </span>{" "}
+          <span className="eyebrow block text-herbal-gold">{CLINIC_INFO.name}</span>{" "}
           <span className="mt-5 block font-serif text-display font-medium tracking-[-0.015em]">
-            {HEADLINE.map(({ word, accent }, i) => (
+            {(language === "ta"
+              ? ["இயற்கையின்", "ஞானம்.", "பாரம்பரிய", "சிகிச்சையின்", "கலை."]
+              : HEADLINE.map(({ word }) => word)
+            ).map((word, i, words) => (
               <React.Fragment key={`${word}-${i}`}>
                 <span
                   data-hero-word=""
-                  data-accent={accent ? "1" : undefined}
-                  className={accent ? "italic text-champagne" : "text-warm-ivory"}
+                  data-accent={language === "ta" ? (i === 1 || i === words.length - 1 ? "1" : undefined) : undefined}
+                  className={language === "ta" && (i === 1 || i === words.length - 1) ? "italic text-champagne" : "text-warm-ivory"}
                 >
                   {word}
                 </span>
-                {i < HEADLINE.length - 1 ? " " : null}
+                {i < words.length - 1 ? " " : null}
               </React.Fragment>
             ))}
           </span>
         </h1>
 
         <p className="mt-7 max-w-2xl text-base leading-relaxed text-soft-sage/90 sm:text-lg">
-          {CLINIC_INFO.heroSubheadline}
+          {language === "ta"
+            ? "ஆவடியில் டாக்டர் டி. ஜெயகுமார் தலைமையில் சித்தா, ஆயுர்வேதம் மற்றும் இயற்கை மருத்துவ அணுகுமுறைகளை அறிந்து கொள்ளுங்கள்."
+            : CLINIC_INFO.heroSubheadline}
         </p>
 
         <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -132,7 +137,7 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
             className="inline-flex items-center gap-2.5 bg-herbal-gold px-7 py-3.5 text-sm font-semibold text-deep-botanical transition-colors hover:bg-champagne"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
-            <span>Call Clinic · {CLINIC_INFO.contact.primaryPhoneDisplay}</span>
+            <span>{copy.callClinic} · {CLINIC_INFO.contact.primaryPhoneDisplay}</span>
           </a>
           <a
             href={CLINIC_INFO.contact.whatsappHref}
@@ -141,34 +146,34 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
             className="inline-flex items-center gap-2.5 border border-herbal-gold/45 bg-forest-green/55 px-6 py-3.5 text-sm font-medium text-warm-ivory transition-colors hover:border-herbal-gold hover:text-herbal-gold"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            <span>WhatsApp the clinic</span>
+            <span>{copy.whatsapp}</span>
             <span className="sr-only">(opens in a new tab)</span>
           </a>
           <Link
             href="/treatments"
             className="group inline-flex items-center gap-2 border border-warm-ivory/35 px-6 py-3.5 text-sm font-medium text-warm-ivory transition-colors hover:border-herbal-gold hover:text-herbal-gold"
           >
-            <span>Explore Treatments</span>
+            <span>{copy.exploreTreatments}</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
           </Link>
-          <button type="button" onClick={onReplay} className="inline-flex items-center gap-2 border border-herbal-gold/35 px-4 py-3.5 text-xs font-medium text-herbal-gold transition-colors hover:border-herbal-gold hover:bg-herbal-gold/10">Replay botanical story</button>
+          <button type="button" onClick={onReplay} className="inline-flex items-center gap-2 border border-herbal-gold/35 px-4 py-3.5 text-xs font-medium text-herbal-gold transition-colors hover:border-herbal-gold hover:bg-herbal-gold/10">{copy.replayStory}</button>
         </div>
 
         {/* Identity strip — essential information, never animated away */}
         <div className="mt-12 grid gap-5 border-t border-warm-ivory/15 pt-6 text-sm text-soft-sage/85 sm:grid-cols-3">
           <p>
-            <span className="eyebrow block text-herbal-gold/80">Established</span>
+            <span className="eyebrow block text-herbal-gold/80">{copy.established}</span>
             <span className="mt-1.5 block">{CLINIC_INFO.servingPhrase}</span>
           </p>
           <p className="flex flex-col">
-            <span className="eyebrow block text-herbal-gold/80">Location</span>
+            <span className="eyebrow block text-herbal-gold/80">{copy.location}</span>
             <span className="mt-1.5 flex items-start gap-2">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-herbal-gold" aria-hidden="true" />
               <span>{CLINIC_INFO.contact.addressLine}, Avadi, Chennai – 600054</span>
             </span>
           </p>
           <p>
-            <span className="eyebrow block text-herbal-gold/80">Lead Practitioner</span>
+            <span className="eyebrow block text-herbal-gold/80">{copy.leadPractitioner}</span>
             <span className="mt-1.5 block">{CLINIC_INFO.practitioner.name}</span>
           </p>
         </div>
@@ -178,7 +183,7 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
           className="mt-8 hidden items-center gap-2 self-start text-xs uppercase tracking-[0.22em] text-soft-sage/70 transition-colors hover:text-herbal-gold sm:inline-flex"
         >
           <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Scroll to explore</span>
+          <span>{copy.scrollExplore}</span>
         </a>
       </div>
     </section>

@@ -1,11 +1,15 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, MessageCircle, MapPin, ArrowUpRight } from "lucide-react";
 import { CLINIC_INFO } from "@/content/clinic";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { copy, navLabel } = useLanguage();
 
   return (
     <footer className="relative overflow-hidden bg-night-botanical text-warm-ivory">
@@ -27,7 +31,7 @@ export function Footer() {
               className="inline-flex items-center gap-2.5 bg-herbal-gold px-6 py-3.5 text-sm font-semibold text-deep-botanical transition-colors hover:bg-champagne"
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
-              Call {CLINIC_INFO.contact.primaryPhoneDisplay}
+              {copy.callClinic} · {CLINIC_INFO.contact.primaryPhoneDisplay}
             </a>
             <div className="flex flex-wrap gap-3">
               <a
@@ -37,7 +41,7 @@ export function Footer() {
                 className="inline-flex items-center gap-2 border border-herbal-gold/35 px-5 py-3 text-sm text-warm-ivory transition-colors hover:border-herbal-gold"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                WhatsApp Us
+                {copy.whatsapp}
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
               <a
@@ -47,7 +51,7 @@ export function Footer() {
                 className="inline-flex items-center gap-2 border border-soft-sage/25 px-5 py-3 text-sm text-soft-sage transition-colors hover:border-herbal-gold hover:text-herbal-gold"
               >
                 <MapPin className="h-4 w-4" aria-hidden="true" />
-                Get Directions
+                {copy.directions}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 <span className="sr-only">(opens Google Maps in a new tab)</span>
               </a>
@@ -82,12 +86,12 @@ export function Footer() {
           </div>
 
           <nav aria-label="Footer" className="lg:col-span-3">
-            <h2 className="eyebrow text-herbal-gold">Explore</h2>
+            <h2 className="eyebrow text-herbal-gold">{copy.areasOfCare === "சிகிச்சைப் பிரிவுகள்" ? "ஆராயுங்கள்" : "Explore"}</h2>
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm sm:grid-cols-1">
               {CLINIC_INFO.navigation.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-soft-sage/85 transition-colors hover:text-herbal-gold">
-                    {item.label}
+                    {navLabel(item.label)}
                   </Link>
                 </li>
               ))}
@@ -96,11 +100,11 @@ export function Footer() {
 
           <div className="space-y-6 text-sm text-soft-sage/85 lg:col-span-4">
             <div>
-              <h2 className="eyebrow text-herbal-gold">Address</h2>
+              <h2 className="eyebrow text-herbal-gold">{copy.address}</h2>
               <p className="mt-4 leading-relaxed">{CLINIC_INFO.contact.fullAddress}</p>
             </div>
             <div>
-              <h2 className="eyebrow text-herbal-gold">Timings</h2>
+              <h2 className="eyebrow text-herbal-gold">{copy.timings}</h2>
               <p className="mt-4">{CLINIC_INFO.hours.weekdays}</p>
               <p>{CLINIC_INFO.hours.sunday}</p>
               {!CLINIC_INFO.hours.verified && (
@@ -135,3 +139,4 @@ export function Footer() {
     </footer>
   );
 }
+
