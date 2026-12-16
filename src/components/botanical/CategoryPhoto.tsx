@@ -22,8 +22,14 @@ export function CategoryPhoto({
       <div
         role="img"
         aria-label={photo.alt}
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.035]"
-        style={{ backgroundImage: `url(${photo.src})` }}
+        className="z-0 bg-cover bg-center bg-no-repeat transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.035]"
+        style={{
+          position: "absolute",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          backgroundImage: `url(${photo.src})`,
+        }}
       />
       <div
         className="pointer-events-none absolute inset-3 z-20 border border-herbal-gold/45"
