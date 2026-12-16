@@ -355,3 +355,153 @@ html[data-intro="pending"] .intro-veil {
 
 /* Keep animated elements hidden until GSAP establishes their first frame. */
 .botanical-seed,.botanical-roots,.botanical-sprout,.botanical-canopy,.botanical-trunk,.botanical-brand,.botanical-caption { visibility:hidden; }
+
+
+/* Premium photographic brand-film intro — replaces the illustrated seed/tree scene. */
+.editorial-intro {
+  display: block;
+  perspective: none;
+  isolation: isolate;
+  background: #07150f;
+  color: #f5f1e7;
+}
+.editorial-intro__image {
+  position: absolute;
+  z-index: -2;
+  inset: -2%;
+  overflow: hidden;
+  will-change: transform;
+}
+.editorial-intro__image img {
+  filter: saturate(.72) brightness(.72) contrast(1.08);
+}
+.editorial-intro__shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(4, 17, 11, .88) 0%, rgba(5, 20, 13, .66) 43%, rgba(5, 20, 13, .12) 100%),
+    linear-gradient(0deg, rgba(4, 15, 10, .72) 0%, transparent 48%, rgba(4, 15, 10, .22) 100%);
+}
+.editorial-intro__frame {
+  position: absolute;
+  inset: clamp(14px, 2.2vw, 32px);
+  border: 1px solid rgba(238, 222, 183, .24);
+  pointer-events: none;
+}
+.editorial-intro__content {
+  position: absolute;
+  left: max(8vw, calc((100vw - 1440px) / 2));
+  bottom: clamp(100px, 16vh, 170px);
+  width: min(1120px, 82vw);
+}
+.editorial-intro__eyebrow {
+  margin: 0 0 clamp(24px, 4vh, 42px);
+  color: #d9c18b;
+  font: 600 10px/1.5 var(--font-inter), sans-serif;
+  letter-spacing: .27em;
+}
+.editorial-intro__eyebrow span { padding: 0 .65em; color: rgba(239, 226, 194, .55); }
+.editorial-intro__title {
+  margin: 0;
+  color: #f5f1e7;
+  font: 500 clamp(3.6rem, 7.4vw, 7.8rem)/.88 var(--font-cormorant), Georgia, serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.editorial-intro__line {
+  display: block;
+  overflow: hidden;
+  padding: .035em 0 .075em;
+}
+.editorial-intro__title-line {
+  display: block;
+  will-change: transform;
+}
+.editorial-intro__title-line--accent {
+  color: #dfc994;
+  font-style: italic;
+}
+.editorial-intro__line--last {
+  margin-top: .16em;
+}
+.editorial-intro__line--last .editorial-intro__title-line {
+  font: 400 clamp(1.65rem, 3.05vw, 3.15rem)/1.08 var(--font-cormorant), Georgia, serif;
+  letter-spacing: -.015em;
+  color: rgba(245, 241, 231, .9);
+}
+.editorial-intro__rule {
+  display: block;
+  width: clamp(76px, 9vw, 132px);
+  height: 1px;
+  margin: clamp(28px, 4vh, 44px) 0 20px;
+  background: #d9c18b;
+}
+.editorial-intro__meta {
+  margin: 0;
+  color: rgba(245, 241, 231, .78);
+  font: 600 9px/1.6 var(--font-inter), sans-serif;
+  letter-spacing: .22em;
+}
+.editorial-intro__meta span { padding: 0 .65em; color: #d9c18b; }
+.editorial-intro__skip {
+  z-index: 5;
+  top: clamp(28px, 5vh, 54px);
+  right: clamp(28px, 5vw, 72px);
+  border-color: rgba(245, 241, 231, .35);
+  background: rgba(5, 20, 13, .3);
+  font-size: 9px;
+  letter-spacing: .2em;
+}
+.editorial-intro__index {
+  position: absolute;
+  right: clamp(34px, 6vw, 86px);
+  bottom: clamp(40px, 7vh, 74px);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(245, 241, 231, .7);
+  font: 500 9px/1 var(--font-inter), sans-serif;
+  letter-spacing: .18em;
+}
+.editorial-intro__index i {
+  display: block;
+  width: 42px;
+  height: 1px;
+  background: rgba(217, 193, 139, .8);
+}
+@media (max-width: 767px) {
+  .editorial-intro__image img { object-position: 58% center; }
+  .editorial-intro__shade {
+    background:
+      linear-gradient(90deg, rgba(4, 17, 11, .78), rgba(4, 17, 11, .32)),
+      linear-gradient(0deg, rgba(4, 15, 10, .88) 0%, rgba(4, 15, 10, .18) 80%);
+  }
+  .editorial-intro__content {
+    left: 8vw;
+    bottom: max(17vh, 126px);
+    width: 84vw;
+  }
+  .editorial-intro__eyebrow {
+    max-width: 260px;
+    margin-bottom: 26px;
+    font-size: 8px;
+    letter-spacing: .2em;
+  }
+  .editorial-intro__title {
+    font-size: clamp(3.35rem, 13.2vw, 5.4rem);
+    line-height: .9;
+  }
+  .editorial-intro__line--last .editorial-intro__title-line {
+    max-width: 330px;
+    font-size: clamp(1.65rem, 7vw, 2.45rem);
+    line-height: 1.02;
+  }
+  .editorial-intro__rule { margin: 28px 0 16px; }
+  .editorial-intro__meta { max-width: 270px; font-size: 8px; letter-spacing: .16em; }
+  .editorial-intro__skip { top: 28px; right: 26px; padding: 10px 12px; }
+  .editorial-intro__index { right: 30px; bottom: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-intro__image { transform: none !important; }
+}
