@@ -36,9 +36,11 @@ export default function ContactPage() {
                   Direct Clinic Actions
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                  This website is strictly informational and does not provide
-                  online appointment booking or forms. Please use the verified
-                  channels below to reach the clinic directly.
+                  Call, message on WhatsApp, or{" "}
+                  <a href="/book" className="font-semibold text-forest-green underline decoration-herbal-gold underline-offset-4">
+                    send a visit request
+                  </a>
+                  . The clinic calls back to confirm your token.
                 </p>
 
                 <div className="mt-6">
@@ -160,8 +162,9 @@ export default function ContactPage() {
                       Privacy & Informational Communication
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                      This website does not collect health records, appointment
-                      requests or personal details. Call Clinic and WhatsApp Us
+                      This website does not collect health records. A visit
+                      request takes only a name, mobile number and preferred day,
+                      and is deleted here once the clinic has it. Call Clinic and WhatsApp Us
                       open your own phone or messaging app; please avoid sharing
                       detailed medical history in a first message.
                     </p>

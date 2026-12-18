@@ -77,6 +77,39 @@ type LanguageContextValue = {
 };
 
 const TRANSLATIONS: Record<string, string> = {
+  // Book a Visit page
+  "Book a Visit": "வருகை முன்பதிவு",
+  "Send a request for a consultation token. The clinic will call you to confirm the day and time.":
+    "ஆலோசனை டோக்கனுக்கு கோரிக்கை அனுப்புங்கள். நாள் மற்றும் நேரத்தை உறுதிப்படுத்த மருத்துவமனை உங்களை அழைக்கும்.",
+  "Patient name": "நோயாளியின் பெயர்",
+  "Mobile number": "கைபேசி எண்",
+  "Preferred date": "விரும்பும் தேதி",
+  "Choose a date": "தேதியைத் தேர்ந்தெடுக்கவும்",
+  "Session": "நேரப் பிரிவு",
+  "Morning": "காலை",
+  "Evening": "மாலை",
+  "Doctor": "மருத்துவர்",
+  "Any doctor": "எந்த மருத்துவரும்",
+  "First visit?": "முதல் வருகையா?",
+  "First visit": "முதல் வருகை",
+  "Visited before": "முன்பு வந்துள்ளேன்",
+  "Anything the clinic should know (optional)": "மருத்துவமனை அறிய வேண்டியவை (விருப்பம்)",
+  "A few words only. Please do not write medical details here.":
+    "சில வார்த்தைகள் மட்டும். மருத்துவ விவரங்களை இங்கே எழுத வேண்டாம்.",
+  "The clinic may call me on this number about this visit.":
+    "இந்த வருகை பற்றி மருத்துவமனை இந்த எண்ணில் என்னை அழைக்கலாம்.",
+  "Send request": "கோரிக்கையை அனுப்பவும்",
+  "Request sent": "கோரிக்கை அனுப்பப்பட்டது",
+  "This is a request, not a confirmed appointment yet.": "இது ஒரு கோரிக்கை மட்டுமே; இன்னும் உறுதி செய்யப்பட்ட சந்திப்பு அல்ல.",
+  "How it works": "எப்படி செயல்படுகிறது",
+  "Choose a day and morning or evening.": "நாளையும் காலை அல்லது மாலையையும் தேர்ந்தெடுக்கவும்.",
+  "The clinic calls you to confirm your token.": "உங்கள் டோக்கனை உறுதிப்படுத்த மருத்துவமனை அழைக்கும்.",
+  "Come at your token time. Pay at the front desk.": "டோக்கன் நேரத்தில் வாருங்கள். கட்டணத்தை வரவேற்பில் செலுத்துங்கள்.",
+  "The clinic is closed on Sundays. For anything urgent, please call.":
+    "ஞாயிற்றுக்கிழமை மருத்துவமனை விடுமுறை. அவசரத் தேவைக்கு அழைக்கவும்.",
+  "Your details": "உங்கள் விவரங்கள்",
+  "Online requests open soon": "இணையக் கோரிக்கைகள் விரைவில் தொடங்கும்",
+  "For now, please call the clinic to book your token.": "தற்போது டோக்கன் பெற மருத்துவமனையை அழைக்கவும்.",
   "CLINIC PHILOSOPHY": "மருத்துவமனையின் கொள்கை",
   "ESTABLISHED": "தொடங்கிய ஆண்டு",
   "LOCATION": "இடம்",
@@ -169,6 +202,7 @@ const TAMIL_NAV: Record<string, string> = {
   "Patient Experiences": "நோயாளர் அனுபவங்கள்",
   "FAQs": "கேள்விகள்",
   "Contact": "தொடர்பு",
+  "Book a Visit": "வருகை முன்பதிவு",
 };
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {

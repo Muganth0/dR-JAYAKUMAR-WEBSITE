@@ -80,6 +80,7 @@ export const CLINIC_INFO = {
     { label: "Patient Experiences", href: "/patient-experiences" },
     { label: "FAQs", href: "/faq" },
     { label: "Contact", href: "/contact" },
+    { label: "Book a Visit", href: "/book" },
   ],
   verificationChecklist: [
     {

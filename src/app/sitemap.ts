@@ -27,6 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(hasPublishedExperiences ? ["/patient-experiences"] : []),
     "/faq",
     "/contact",
+    "/book",
   ].map((route) => ({
     url: `${SITE_URL}${route}`,
     lastModified,
