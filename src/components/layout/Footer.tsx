@@ -15,7 +15,7 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-night-botanical text-warm-ivory">
       <div className="pointer-events-none absolute inset-0 vein-pattern opacity-25" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-24 pb-28 sm:px-6 md:pb-12 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 pt-24 pb-44 sm:px-6 md:pb-12 lg:px-8">
         {/* Statement row */}
         <div className="grid gap-12 border-b border-herbal-gold/15 pb-16 lg:grid-cols-12">
           <div className="lg:col-span-7">

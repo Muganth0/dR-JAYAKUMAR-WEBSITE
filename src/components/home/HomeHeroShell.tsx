@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowDown, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, ArrowDown, CalendarCheck, MapPin, MessageCircle, Phone } from "lucide-react";
 import { CinematicBotanicalIntro } from "@/components/intro/CinematicBotanicalIntro";
 import { CLINIC_INFO } from "@/content/clinic";
 import { getGsap, MOTION_QUERIES } from "@/lib/gsap";
@@ -132,9 +132,18 @@ function CinematicHero({ onReplay }: { onReplay: () => void }) {
         </p>
 
         <div className="mt-9 flex flex-wrap items-center gap-3">
+          <Link
+            href="/book"
+            className="inline-flex w-full items-center justify-center gap-3.5 bg-herbal-gold px-8 py-4 text-xl font-bold text-deep-botanical shadow-[0_10px_30px_-10px_rgba(215,185,120,0.8)] transition-colors hover:bg-champagne sm:w-auto"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-full bg-deep-botanical text-herbal-gold">
+              <CalendarCheck className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <span>{copy.bookAppointment}</span>
+          </Link>
           <a
             href={CLINIC_INFO.contact.primaryPhoneHref}
-            className="inline-flex items-center gap-2.5 bg-herbal-gold px-7 py-3.5 text-sm font-semibold text-deep-botanical transition-colors hover:bg-champagne"
+            className="inline-flex items-center gap-2.5 border border-herbal-gold/70 bg-forest-green/55 px-7 py-3.5 text-sm font-semibold text-herbal-gold transition-colors hover:bg-herbal-gold/10"
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             <span>{copy.callClinic} · {CLINIC_INFO.contact.primaryPhoneDisplay}</span>

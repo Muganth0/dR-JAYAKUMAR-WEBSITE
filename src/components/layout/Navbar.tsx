@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, Phone, MessageCircle, MapPin } from "lucide-react";
+import { Menu, X, Phone, MessageCircle, MapPin, CalendarCheck } from "lucide-react";
 import { CLINIC_INFO } from "@/content/clinic";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 
@@ -65,7 +65,8 @@ export function Navbar() {
 
         {/* Desktop navigation */}
         <nav aria-label="Primary" className="hidden items-center xl:flex">
-          {CLINIC_INFO.navigation.map((item) => {
+          {/* Booking has its own large button beside the menu. */}
+          {CLINIC_INFO.navigation.filter((item) => item.href !== "/book").map((item) => {
             const isActive =
               item.href === "/"
                 ? pathname === "/"
@@ -95,12 +96,24 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2.5">
+          {pathname !== "/book" && (
+            <Link
+              href="/book"
+              className="hidden min-h-12 items-center gap-2.5 bg-herbal-gold px-5 py-2.5 text-base font-bold text-deep-botanical shadow-[0_6px_20px_-8px_rgba(215,185,120,0.75)] transition-colors duration-300 hover:bg-champagne whitespace-nowrap md:inline-flex"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-deep-botanical text-herbal-gold">
+                <CalendarCheck className="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+              <span>{copy.bookShort}</span>
+            </Link>
+          )}
           <a
             href={CLINIC_INFO.contact.primaryPhoneHref}
-            className="hidden items-center gap-2 bg-herbal-gold px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-deep-botanical transition-colors duration-300 hover:bg-champagne whitespace-nowrap sm:inline-flex"
+            aria-label={copy.callClinic}
+            title={copy.callClinic}
+            className="hidden h-12 w-12 items-center justify-center border border-herbal-gold/50 text-herbal-gold transition-colors duration-300 hover:bg-herbal-gold/10 md:inline-flex"
           >
-            <Phone className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{copy.callClinic}</span>
+            <Phone className="h-5 w-5" aria-hidden="true" />
           </a>
 
           <div className="hidden items-center border border-herbal-gold/30 sm:flex" aria-label={copy.language}>

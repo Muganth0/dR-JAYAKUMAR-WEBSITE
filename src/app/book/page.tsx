@@ -10,7 +10,7 @@ import { requestableDates } from "./dates";
 export const dynamic = "force-dynamic";
 
 export const metadata = createPageMetadata({
-  title: "Book a Visit",
+  title: "Book an Appointment",
   description:
     "Request a consultation token at Maadurai Siddha Maruthuva Nilayam, Avadi. Choose a day and session; the clinic calls you to confirm.",
   path: "/book",
@@ -22,9 +22,9 @@ export default function BookPage() {
     <>
       <PageHeroBanner
         eyebrow="Avadi, Chennai – 600054"
-        title="Book a Visit"
+        title="Book an Appointment"
         subtitle="Send a request for a consultation token. The clinic will call you to confirm the day and time."
-        breadcrumb="Book a Visit"
+        breadcrumb="Book an Appointment"
       />
 
       <section className="botanical-grain bg-warm-ivory py-16 sm:py-24">
@@ -55,12 +55,12 @@ export default function BookPage() {
                 <Clock className="mt-1 h-5 w-5 shrink-0 text-herbal-gold" aria-hidden="true" />
                 <div>
                   <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-herbal-green">How it works</h2>
-                  <ol className="mt-2 list-decimal space-y-1.5 pl-4 text-sm leading-relaxed text-ink-forest">
+                  <ol className="mt-2 list-decimal space-y-2 pl-5 text-lg leading-relaxed text-ink-forest">
                     <li>Choose a day and morning or evening.</li>
                     <li>The clinic calls you to confirm your token.</li>
                     <li>Come at your token time. Pay at the front desk.</li>
                   </ol>
-                  <p className="mt-3 text-xs text-ink-muted">The clinic is closed on Sundays. For anything urgent, please call.</p>
+                  <p className="mt-3 text-base text-ink-muted">The clinic is closed on Sundays. For anything urgent, please call.</p>
                 </div>
               </div>
             </div>

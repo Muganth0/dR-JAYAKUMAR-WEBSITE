@@ -38,7 +38,7 @@ export default function ContactPage() {
                 <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                   Call, message on WhatsApp, or{" "}
                   <a href="/book" className="font-semibold text-forest-green underline decoration-herbal-gold underline-offset-4">
-                    send a visit request
+                    book an appointment
                   </a>
                   . The clinic calls back to confirm your token.
                 </p>

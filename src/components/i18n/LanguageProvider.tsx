@@ -10,6 +10,8 @@ const COPY = {
     english: "English",
     tamil: "தமிழ்",
     callClinic: "Call Clinic",
+    bookAppointment: "Book an Appointment",
+    bookShort: "Book Appointment",
     whatsapp: "WhatsApp Us",
     directions: "Get Directions",
     exploreTreatments: "Explore Treatments",
@@ -40,6 +42,8 @@ const COPY = {
     english: "English",
     tamil: "தமிழ்",
     callClinic: "மருத்துவமனைக்கு அழைக்கவும்",
+    bookAppointment: "சந்திப்பு முன்பதிவு",
+    bookShort: "முன்பதிவு செய்யவும்",
     whatsapp: "வாட்ஸ்அப் மூலம் தொடர்பு கொள்ளவும்",
     directions: "வழியைப் பெறவும்",
     exploreTreatments: "சிகிச்சைகளைப் பார்க்கவும்",
@@ -77,8 +81,11 @@ type LanguageContextValue = {
 };
 
 const TRANSLATIONS: Record<string, string> = {
-  // Book a Visit page
-  "Book a Visit": "வருகை முன்பதிவு",
+  // Book an Appointment page and the large booking buttons
+  "Book an Appointment": "சந்திப்பு முன்பதிவு",
+  "Book Appointment": "முன்பதிவு செய்யவும்",
+  Call: "அழைக்க",
+  Directions: "வழி",
   "Send a request for a consultation token. The clinic will call you to confirm the day and time.":
     "ஆலோசனை டோக்கனுக்கு கோரிக்கை அனுப்புங்கள். நாள் மற்றும் நேரத்தை உறுதிப்படுத்த மருத்துவமனை உங்களை அழைக்கும்.",
   "Patient name": "நோயாளியின் பெயர்",
@@ -202,7 +209,7 @@ const TAMIL_NAV: Record<string, string> = {
   "Patient Experiences": "நோயாளர் அனுபவங்கள்",
   "FAQs": "கேள்விகள்",
   "Contact": "தொடர்பு",
-  "Book a Visit": "வருகை முன்பதிவு",
+  "Book an Appointment": "சந்திப்பு முன்பதிவு",
 };
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
