@@ -649,3 +649,26 @@ html[data-intro="pending"] .intro-veil {
   .video-intro__progress { animation: none; }
 }
 
+
+/* Patient experiences strip (components/motion/ExperienceStrip.tsx) */
+.experience-viewport {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+.experience-track {
+  animation: experience-scroll linear infinite;
+}
+.experience-strip:hover .experience-track,
+.experience-strip:focus-within .experience-track,
+.experience-strip[data-paused] .experience-track {
+  animation-play-state: paused;
+}
+@keyframes experience-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 0.625rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience-viewport { overflow-x: auto; mask-image: none; }
+  .experience-track { animation: none; }
+  .experience-track > [aria-hidden="true"] { display: none; }
+  .experience-toggle { display: none; }
+}

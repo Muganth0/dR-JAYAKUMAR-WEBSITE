@@ -25,6 +25,7 @@ import {
 } from "@/content/plants";
 import { THERAPIES } from "@/content/therapies";
 import { getPublishedExperiences } from "@/content/testimonials";
+import { ExperienceStrip } from "@/components/motion/ExperienceStrip";
 import { FAQS } from "@/content/faqs";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -293,21 +294,21 @@ export default function HomePage() {
       {/* 6 · Patient experiences — rendered only when consented entries exist */}
       {experiences.length > 0 && (
         <section aria-labelledby="experience-heading" className="bg-paper py-24 sm:py-32">
-          <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-            <h2 id="experience-heading" className="eyebrow text-herbal-green">
-              Patient experience
-            </h2>
-            <figure className="mt-8">
-              <blockquote className="font-serif text-statement italic text-forest-green">
-                “{experiences[0].approvedQuote}”
-              </blockquote>
-              <figcaption className="mt-6 text-sm text-ink-muted">
-                {experiences[0].publicAttribution} · {experiences[0].concernArea}
-              </figcaption>
-            </figure>
-            <Link href="/patient-experiences" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-forest-green underline decoration-herbal-gold underline-offset-4">
-              More experiences
-            </Link>
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <h2 id="experience-heading" className="eyebrow text-herbal-green">
+                Patient experiences
+              </h2>
+              <p className="mt-3 text-sm text-ink-muted">Shared with the patients&apos; permission, in their own words.</p>
+            </div>
+            <div className="mt-10">
+              <ExperienceStrip experiences={experiences} />
+            </div>
+            <div className="text-center">
+              <Link href="/patient-experiences" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-forest-green underline decoration-herbal-gold underline-offset-4">
+                More experiences
+              </Link>
+            </div>
           </div>
         </section>
       )}

@@ -1,7 +1,6 @@
 import React from "react";
 import { ShieldCheck } from "lucide-react";
 import {
-  BotanicalReveal,
   ContactActionGroup,
   PageHeroBanner,
 } from "@/components/ui/MotionPrimitives";
@@ -10,6 +9,7 @@ import {
   getPublishedExperiences,
 } from "@/content/testimonials";
 import { createPageMetadata } from "@/lib/seo";
+import { ExperienceStrip } from "@/components/motion/ExperienceStrip";
 
 const published = getPublishedExperiences();
 
@@ -35,20 +35,7 @@ export default function PatientExperiencesPage() {
       <section className="botanical-grain bg-warm-ivory py-16 sm:py-24">
         <div className="mx-auto max-w-6xl space-y-16 px-4 sm:px-6 lg:px-8">
           {published.length > 0 ? (
-            <div className="grid gap-12 md:grid-cols-2">
-              {published.map((exp, idx) => (
-                <BotanicalReveal key={exp.id} delay={idx * 0.08}>
-                  <figure className="border-t border-herbal-gold/60 pt-8">
-                    <blockquote className="font-serif text-2xl italic leading-snug text-forest-green sm:text-3xl">
-                      “{exp.approvedQuote}”
-                    </blockquote>
-                    <figcaption className="mt-5 text-sm text-ink-muted">
-                      {exp.publicAttribution} · {exp.concernArea}
-                    </figcaption>
-                  </figure>
-                </BotanicalReveal>
-              ))}
-            </div>
+            <ExperienceStrip experiences={published} />
           ) : (
             <div className="max-w-3xl" role="status">
               <h2 className="font-serif text-headline font-medium text-forest-green">
